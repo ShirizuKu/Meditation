@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Тихие джунгли</title>
+<meta name="claude:search" content="Тихие джунгли — уютное приложение для медитации и снятия стресса. Пользователь выбирает мир (ночные джунгли с дождём или пляж с волнами), время и слушает природные звуки. За минуты медитации открываются существа: лягушка, гусеница, летучая мышь, краб, морская звезда и ракушка; их можно погладить касанием. Похоже на таймер медитации с маленьким миром-питомцем.">
+<meta name="theme-color" content="#2f5d55">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Джунгли">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1d3a35;--cream:#f6ecd2;--ink:#2d2a26;--soft:#f4f1e6;--leaf:#8fd18a;--accent:#e9a36b;--muted:#5e6b62}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--soft);font:16px/1.5 Nunito,ui-rounded,"SF Pro Rounded",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;transition:background 1.5s}
+body.beach{background:#c99f78}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{position:relative;height:100dvh;max-width:480px;margin:0 auto;overflow:hidden;background:#2f5d55}
+.scene,#rain,#dim{position:absolute;inset:0;width:100%;height:100%}
+.scene{display:block;opacity:0;visibility:hidden;transition:opacity 1.4s,visibility 1.4s}
+.scene.on{opacity:1;visibility:visible}
+#rain{pointer-events:none}
+#dim{background:#0d1f1c;opacity:0;transition:opacity 2.5s;pointer-events:none}
+body.in-session #dim{opacity:.28}
+.sway-a{animation:swa 7s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+.sway-b{animation:swa 9s ease-in-out infinite reverse;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes swa{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.ff{animation:ff 6s ease-in-out infinite}
+@keyframes ff{0%,100%{opacity:.15;transform:translate(0,0)}50%{opacity:.95;transform:translate(6px,-10px)}}
+.rip{animation:rip 4s ease-out infinite;transform-box:fill-box;transform-origin:center;opacity:0}
+@keyframes rip{0%{transform:scale(.2);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+.wv{animation:wv 5s linear infinite}
+@keyframes wv{to{transform:translateX(40px)}}
+.wash{animation:wash 9s ease-in-out infinite}
+@keyframes wash{0%,100%{transform:translateY(0)}50%{transform:translateY(14px)}}
+.glint{animation:gl 3s ease-in-out infinite}
+@keyframes gl{50%{opacity:.4}}
+.cloud{animation:cl 60s ease-in-out infinite}
+@keyframes cl{50%{transform:translateX(40px)}}
+.bird{animation:bd 30s ease-in-out infinite}
+@keyframes bd{0%,100%{transform:translate(0,0)}50%{transform:translate(70px,-20px)}}
+.palm{animation:swa 8s ease-in-out infinite;transform-origin:84px 450px}
+</style>
+<div id="app">
+<svg id="sc-jungle" class="scene" viewBox="0 0 400 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="400" height="760" fill="#2f5d55"/>
+<circle cx="300" cy="168" r="28" fill="#f6e7b8" opacity=".9"/>
+<circle cx="300" cy="168" r="40" fill="#f6e7b8" opacity=".08"/>
+<circle cx="-30" cy="470" r="170" fill="#36685d"/><circle cx="440" cy="450" r="170" fill="#36685d"/>
+<circle cx="120" cy="520" r="120" fill="#3a6e62"/><circle cx="300" cy="530" r="130" fill="#3a6e62"/>
+<g fill="#28524a"><ellipse cx="40" cy="330" rx="22" ry="60"/><ellipse cx="372" cy="340" rx="20" ry="64"/></g>
+<g class="sway-a"><path d="M60 0 Q74 120 56 210" fill="none" stroke="#4f8a5c" stroke-width="4"/><ellipse cx="66" cy="70" rx="11" ry="5" fill="#6fae6a"/><ellipse cx="58" cy="120" rx="10" ry="5" fill="#6fae6a"/><ellipse cx="66" cy="168" rx="11" ry="5" fill="#6fae6a"/></g>
+<g class="sway-a" style="animation-duration:9s"><path d="M352 0 Q340 90 356 160" fill="none" stroke="#4f8a5c" stroke-width="4"/><ellipse cx="346" cy="60" rx="10" ry="5" fill="#6fae6a"/><ellipse cx="350" cy="118" rx="11" ry="5" fill="#6fae6a"/></g>
+<path d="M-20 250 Q200 210 420 240" fill="none" stroke="#7a5536" stroke-width="16" stroke-linecap="round"/>
+<path d="M-20 247 Q200 207 420 237" fill="none" stroke="#8d6644" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+<g fill="#6fae6a"><ellipse cx="30" cy="232" rx="14" ry="6" transform="rotate(-25 30 232)"/><ellipse cx="210" cy="216" rx="13" ry="6" transform="rotate(20 210 216)"/><ellipse cx="380" cy="226" rx="14" ry="6" transform="rotate(-15 380 226)"/></g>
+<g id="top"></g>
+<ellipse cx="200" cy="712" rx="320" ry="110" fill="#2a6470"/>
+<ellipse cx="200" cy="700" rx="260" ry="70" fill="#2e6c78"/>
+<g fill="none" stroke="#bfe3e6" stroke-width="1.5"><ellipse class="rip" cx="80" cy="700" rx="22" ry="6"/><ellipse class="rip" cx="320" cy="716" rx="22" ry="6" style="animation-delay:1.4s"/><ellipse class="rip" cx="230" cy="738" rx="22" ry="6" style="animation-delay:2.6s"/><ellipse class="rip" cx="120" cy="745" rx="20" ry="5" style="animation-delay:.7s"/></g>
+<g transform="translate(340 690)"><ellipse rx="26" ry="7" fill="#5f9e57"/><path d="M-8 -2 Q-12 -16 0 -22 Q12 -16 8 -2 Z" fill="#f2b8c6"/><path d="M-14 -2 Q-20 -12 -8 -14 Z M14 -2 Q20 -12 8 -14 Z" fill="#f7cdd8"/></g>
+<ellipse cx="200" cy="644" rx="124" ry="27" fill="#5f9e57"/>
+<path d="M200 644 L200 617" stroke="#2e6c78" stroke-width="3"/>
+<path d="M90 646 Q200 636 310 646" stroke="#86c070" stroke-width="2" fill="none"/>
+<g id="pond"></g>
+<g class="sway-b"><path d="M-30 760 Q-10 640 70 610 Q60 700 20 760 Z" fill="#3f7a4c"/><path d="M-20 760 Q10 680 66 616" stroke="#5f9e57" stroke-width="2" fill="none"/></g>
+<g class="sway-b" style="animation-duration:11s"><path d="M430 760 Q420 650 340 620 Q350 700 380 760 Z" fill="#3f7a4c"/><path d="M420 760 Q400 680 344 626" stroke="#5f9e57" stroke-width="2" fill="none"/></g>
+<g fill="#f6e7a0"><circle class="ff" cx="90" cy="380" r="2.5"/><circle class="ff" cx="300" cy="330" r="2.5" style="animation-delay:2s"/><circle class="ff" cx="200" cy="470" r="2" style="animation-delay:3.5s"/><circle class="ff" cx="340" cy="520" r="2.5" style="animation-delay:1s"/><circle class="ff" cx="50" cy="560" r="2" style="animation-delay:4.2s"/></g>
+</svg>
+<svg id="sc-beach" class="scene" viewBox="0 0 400 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="400" height="760" fill="#f8d3ae"/>
+<rect width="400" height="130" fill="#eeb08f"/><rect y="130" width="400" height="90" fill="#f4c19d"/>
+<circle cx="270" cy="300" r="70" fill="#fde7b6" opacity=".3"/><circle cx="270" cy="300" r="50" fill="#fde7b6"/>
+<g class="cloud"><ellipse cx="80" cy="110" rx="46" ry="14" fill="#fbe3cc"/><ellipse cx="104" cy="99" rx="26" ry="14" fill="#fbe3cc"/></g>
+<g class="cloud" style="animation-duration:80s;animation-direction:reverse"><ellipse cx="300" cy="175" rx="38" ry="11" fill="#fbe3cc"/><ellipse cx="318" cy="167" rx="20" ry="10" fill="#fbe3cc"/></g>
+<g class="bird" fill="none" stroke="#8a6a5a" stroke-width="2" stroke-linecap="round"><path d="M150 210q6 -6 12 0q6 -6 12 0"/><path d="M188 194q4 -4 8 0q4 -4 8 0"/></g>
+<rect y="300" width="400" height="200" fill="#5fa8b5"/><rect y="300" width="400" height="34" fill="#7bbcc5"/>
+<g class="glint" fill="#fde7b6"><rect x="232" y="312" width="76" height="3" rx="1.5"/><rect x="244" y="327" width="52" height="3" rx="1.5"/><rect x="254" y="343" width="32" height="3" rx="1.5"/></g>
+<g fill="none" stroke="#d5eef0" stroke-linecap="round" opacity=".65"><path class="wv" stroke-width="2" d="M-80 372q10 -6 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0"/><path class="wv" stroke-width="2.5" style="animation-duration:7s;animation-direction:reverse" d="M-80 412q10 -7 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0"/><path class="wv" stroke-width="3" style="animation-duration:6s" d="M-80 452q10 -8 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0"/></g>
+<rect y="478" width="400" height="282" fill="#e2c793"/>
+<path class="wash" d="M-20 470 Q40 486 100 478 T220 480 T340 476 T440 480 V494 Q360 506 280 498 T120 502 T-20 496 Z" fill="#e9f6f4" opacity=".9"/>
+<path d="M-20 520 Q80 506 180 516 T420 512 V760 H-20 Z" fill="#f1d9a7"/>
+<g fill="#e3c48c"><circle cx="60" cy="560" r="2"/><circle cx="200" cy="580" r="2.5"/><circle cx="330" cy="560" r="2"/><circle cx="250" cy="700" r="2"/><circle cx="90" cy="690" r="2.5"/><circle cx="360" cy="660" r="2"/><circle cx="170" cy="740" r="2"/></g>
+<g transform="translate(360 590)"><path d="M-9 0a9 9 0 0 1 18 0z" fill="#f7cdd8"/><path d="M0 0V-8M-5 0l-2 -6M5 0l2 -6" stroke="#eeb3c3" stroke-width="1.2"/></g>
+<g transform="translate(40 600)" fill="#f7cfa0"><circle r="5"/><circle cx="12" cy="3" r="3"/></g>
+<path d="M14 780 Q36 600 84 450" fill="none" stroke="#9a6b45" stroke-width="18" stroke-linecap="round"/>
+<g stroke="#7d5536" stroke-width="2" stroke-linecap="round"><path d="M22 700h16M30 640h16M44 580h14M58 520h12"/></g>
+<g class="palm"><path d="M84 450 Q40 410 -10 440 Q40 428 84 458 Z" fill="#4f8a5c"/><path d="M84 450 Q60 390 10 380 Q60 400 80 456 Z" fill="#5f9e57"/><path d="M84 450 Q110 390 170 390 Q120 404 90 456 Z" fill="#5f9e57"/><path d="M84 450 Q140 430 180 470 Q130 446 88 458 Z" fill="#4f8a5c"/><path d="M84 450 Q90 400 70 360 Q100 400 90 454 Z" fill="#6fae6a"/><circle cx="78" cy="460" r="7" fill="#7a5536"/><circle cx="92" cy="462" r="7" fill="#6a472d"/></g>
+<g id="sand"></g>
+</svg>
+<canvas id="rain"></canvas>
+<div id="toast" style="position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 84px);transform:translateX(-50%);background:rgba(13,31,28,.7);color:#f4f1e6;padding:8px 16px;border-radius:16px;font-size:14px;opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap;z-index:5"></div>
+<div id="dim"></div>
+
+<style>
+.ui{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 16px) 18px calc(env(safe-area-inset-bottom) + 22px);transition:opacity 1.2s;pointer-events:none}
+.ui>*{pointer-events:auto}
+.ui.off{opacity:0;visibility:hidden}
+.bar{display:flex;align-items:center;gap:8px}
+.prog{flex:1;background:rgba(13,31,28,.45);border-radius:18px;padding:9px 14px;font-size:14px;line-height:1.3}
+.prog b{font-weight:800}
+.track{height:6px;border-radius:3px;background:rgba(255,255,255,.15);margin-top:6px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--leaf);border-radius:3px;transition:width 1.5s}
+.ib{width:44px;height:44px;border-radius:50%;background:rgba(13,31,28,.45);display:grid;place-items:center;flex:none}
+.ib svg{width:22px;height:22px}
+.hint{align-self:center;max-width:300px;text-align:center;background:rgba(13,31,28,.5);border-radius:16px;padding:10px 16px;font-size:15px;margin:0 auto 14px}
+.big{display:block;width:100%;max-width:340px;margin:0 auto;padding:16px 24px;border-radius:30px;background:var(--cream);color:var(--ink);font-weight:800;font-size:19px;box-shadow:0 6px 0 #c9b98f}
+.big:active{transform:translateY(3px);box-shadow:0 3px 0 #c9b98f}
+.ui>.bottom{pointer-events:none}.bottom>*{pointer-events:auto}
+</style>
+<div class="ui" id="world">
+ <div class="bar">
+  <div class="prog"><div id="progText">Загружаю…</div><div class="track"><i id="progBar"></i></div></div>
+  <button class="ib" id="btnWorld" aria-label="Выбрать мир"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></button>
+  <button class="ib" id="btnCol" aria-label="Коллекция существ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/></svg></button>
+  <button class="ib" id="btnSet" aria-label="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+ </div>
+ <div class="bottom">
+  <div class="hint" id="hint" hidden></div>
+  <button class="big" id="btnMed">Медитировать</button>
+ </div>
+</div>
+
+<style>
+#session .top{text-align:center}
+#timer{font-size:58px;font-weight:800;letter-spacing:1px;line-height:1;text-shadow:0 2px 12px rgba(0,0,0,.25);font-variant-numeric:tabular-nums}
+#session .track{max-width:200px;margin:12px auto 0}
+#msg{align-self:center;max-width:300px;text-align:center;font-size:20px;font-weight:600;line-height:1.35;background:rgba(13,31,28,.42);border-radius:20px;padding:14px 20px;opacity:0;transform:translateY(8px);transition:opacity 1.6s,transform 1.6s}
+#msg.show{opacity:1;transform:none}
+.ctl{display:flex;justify-content:center;gap:14px}
+.pill{padding:12px 22px;border-radius:24px;background:rgba(13,31,28,.5);font-weight:600;min-height:44px}
+.vol{display:flex;align-items:center;gap:10px;max-width:280px;margin:0 auto 12px;background:rgba(13,31,28,.45);border-radius:22px;padding:4px 14px 4px 12px}
+.vol svg{width:20px;height:20px;flex:none}
+.vol input{flex:1;height:36px;accent-color:var(--leaf)}
+#session .bottom{opacity:.8;transition:opacity 1s}
+#session.idle .bottom{opacity:0}#session.idle .bottom>*{pointer-events:none}
+#session.idle .track{opacity:.3}
+.tap{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 30px);text-align:center;font-size:13px;opacity:0;transition:opacity 1s;pointer-events:none!important}
+#session.idle .tap{opacity:.55}
+body.beach #timer{text-shadow:0 2px 3px rgba(120,60,30,.45),0 0 18px rgba(120,60,30,.35)}
+</style>
+<div class="ui off" id="session">
+ <div class="top"><div id="timer">10:00</div><div class="track"><i id="sesBar"></i></div></div>
+ <div id="msg" aria-live="polite"></div>
+ <div class="tap">Коснись экрана, чтобы показать кнопки</div>
+ <div class="bottom">
+  <label class="vol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Громкость</span><input type="range" id="vol3" min="0" max="1" step="0.05"></label>
+  <div class="ctl"><button class="pill" id="btnPause">Пауза</button><button class="pill" id="btnStop">Завершить</button></div>
+ </div>
+</div>
+
+<style>
+.sheet{position:absolute;inset:0;background:rgba(10,24,21,.45);display:flex;align-items:flex-end;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.sheet.open{opacity:1;visibility:visible}
+.panel{position:relative;width:100%;max-height:88%;overflow-y:auto;background:var(--cream);color:var(--ink);border-radius:26px 26px 0 0;padding:22px 20px calc(env(safe-area-inset-bottom) + 22px);transform:translateY(40px);transition:transform .45s}
+.sheet.open .panel{transform:none}
+.panel h2{margin:0 0 4px;font-size:24px;font-weight:800;line-height:1.15;padding-right:40px}
+.panel h3.grp{margin:18px 0 0;font-size:16px;font-weight:800;color:#3f7a4c}
+.panel p{margin:4px 0 14px;color:var(--muted);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.chip{min-width:58px;min-height:44px;padding:8px 14px;border-radius:22px;background:#ebdfbf;font-weight:800;color:var(--ink)}
+.chip[aria-pressed=true]{background:#5f9e57;color:#fff}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #e4d6b2;font-size:16px}
+.row input[type=range]{width:55%;accent-color:#5f9e57;height:30px}
+.row input[type=checkbox]{width:26px;height:26px;flex:none;accent-color:#5f9e57}
+.panel .big{margin-top:18px;background:#5f9e57;color:#fff;box-shadow:0 6px 0 #3f7a4c}
+.panel .big:active{box-shadow:0 3px 0 #3f7a4c}
+.close{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;font-size:24px;line-height:1;color:var(--muted)}
+.cards{display:grid;gap:12px;margin-top:10px}
+.card{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;background:#efe3c4;border-radius:18px;padding:12px}
+.card svg{width:96px;height:80px;border-radius:14px}
+.card h3{margin:0;font-size:17px;font-weight:800}
+.card p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.locked .art{filter:brightness(0);opacity:.35}
+.newc{text-align:center;margin:14px 0 4px}
+.newc svg{width:200px;height:160px;border-radius:20px}
+.stat{display:flex;gap:10px;margin:12px 0}
+.stat div{flex:1;background:#efe3c4;border-radius:16px;padding:10px 12px}
+.stat b{display:block;font-size:24px;font-weight:800;color:#3f7a4c}
+.stat span{font-size:13px;color:var(--muted)}
+.danger{color:#a4432f;font-weight:700;min-height:44px;padding:0 4px}
+.small{font-size:13px;color:var(--muted);margin-top:14px}
+.wcard{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center;width:100%;text-align:left;background:#efe3c4;border-radius:18px;padding:10px;color:var(--ink);border:3px solid transparent}
+.wcard[aria-pressed=true]{border-color:#5f9e57}
+.wcard .sw{height:84px;border-radius:12px}
+.wcard b{display:block;font-size:18px;font-weight:800}
+.wcard span{font-size:14px;color:var(--muted)}
+</style>
+<div class="sheet" id="sSetup" role="dialog" aria-modal="true" aria-labelledby="hSetup">
+ <div class="panel">
+  <button class="close" data-close aria-label="Закрыть">×</button>
+  <h2 id="hSetup">Сколько времени?</h2>
+  <p id="setupText"></p>
+  <div class="chips" id="durs"></div>
+  <div class="row"><label for="vol1">Громкость</label><input type="range" id="vol1" min="0" max="1" step="0.05"></div>
+  <div class="row"><label for="msg1">Тёплые сообщения</label><input type="checkbox" id="msg1"></div>
+  <button class="big" id="btnStart">Начать</button>
+ </div>
+</div>
+
+<div class="sheet" id="sDone" role="dialog" aria-modal="true" aria-labelledby="hDone">
+ <div class="panel">
+  <h2 id="hDone">Отлично постарались!</h2>
+  <p id="doneText"></p>
+  <div id="doneNew"></div>
+  <div class="stat"><div><b id="stTotal">0</b><span>минут всего</span></div><div><b id="stSes">0</b><span>медитаций</span></div></div>
+  <div class="prog" style="background:#efe3c4;color:var(--ink)"><div id="doneProg"></div><div class="track" style="background:#e0d2ad"><i id="doneBar"></i></div></div>
+  <button class="big" data-close>Вернуться</button>
+ </div>
+</div>
+
+<div class="sheet" id="sWorld" role="dialog" aria-modal="true" aria-labelledby="hWorld">
+ <div class="panel">
+  <button class="close" data-close aria-label="Закрыть">×</button>
+  <h2 id="hWorld">Куда отправимся?</h2>
+  <p>У каждого мира свои звуки и свои жители.</p>
+  <div class="cards" id="worlds"></div>
+ </div>
+</div>
+
+<div class="sheet" id="sCol" role="dialog" aria-modal="true" aria-labelledby="hCol">
+ <div class="panel">
+  <button class="close" data-close aria-label="Закрыть">×</button>
+  <h2 id="hCol">Жители миров</h2>
+  <p>Каждая минута тишины приводит кого-то новенького. Жителей можно погладить касанием.</p>
+  <div id="cards"></div>
+ </div>
+</div>
+
+<div class="sheet" id="sSet" role="dialog" aria-modal="true" aria-labelledby="hSet">
+ <div class="panel">
+  <button class="close" data-close aria-label="Закрыть">×</button>
+  <h2 id="hSet">Настройки</h2>
+  <p>Всё хранится только в этом браузере.</p>
+  <div class="row"><label for="vol2">Громкость</label><input type="range" id="vol2" min="0" max="1" step="0.05"></div>
+  <div class="row"><label for="msg2">Тёплые сообщения</label><input type="checkbox" id="msg2"></div>
+  <div class="row"><span>Начать всё заново</span><button class="danger" id="btnReset">Сбросить</button></div>
+  <div class="small">Совет: на iPhone добавь приложение на экран «Домой» через «Поделиться», а беззвучный режим лучше выключить. Экран во время медитации не гаснет сам.</div>
+ </div>
+</div>
+</div>
+
+<style>
+.cr{transition:opacity 1.2s;cursor:pointer}
+.cr.arrive{animation:arrive 2.4s ease-out both}
+@keyframes arrive{0%{opacity:0;transform:translateY(14px) scale(.85)}100%{opacity:1;transform:none}}
+.cr .p{opacity:0;transition:opacity .9s;pointer-events:none}
+.cr .ec{display:none}
+.fx{transform-box:fill-box;transform-origin:50% 100%}
+.eo{animation:blink 6s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.breathe{animation:br 4.5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes br{50%{transform:scale(1.035,.97)}}
+.zz path{animation:zz 4s ease-out infinite;opacity:0}
+.zz path:nth-child(2){animation-delay:1.3s}.zz path:nth-child(3){animation-delay:2.6s}
+@keyframes zz{0%{opacity:0;transform:translate(0,0)}25%{opacity:.85}100%{opacity:0;transform:translate(10px,-26px)}}
+.note>*{animation:nt 3s ease-out infinite;opacity:0}
+.note>*:nth-child(2){animation-delay:1.5s}
+@keyframes nt{0%{opacity:0;transform:translate(0,0)}25%{opacity:.9}100%{opacity:0;transform:translate(-8px,-24px)}}
+.twk{animation:twk 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.twk:nth-child(2){animation-delay:.8s}.twk:nth-child(3){animation-delay:1.6s}
+@keyframes twk{0%,100%{transform:scale(.3);opacity:0}50%{transform:scale(1);opacity:1}}
+.steam{animation:st 3.5s ease-in-out infinite;opacity:0}
+.steam+.steam{animation-delay:1.7s}
+@keyframes st{0%{opacity:0;transform:translateY(4px)}40%{opacity:.7}100%{opacity:0;transform:translateY(-12px)}}
+.tongue{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);animation:tg 3.2s ease-in-out infinite}
+@keyframes tg{0%,58%,74%,100%{transform:scaleY(0)}64%,68%{transform:scaleY(1)}}
+.drop{animation:dp 3.2s ease-in infinite}
+@keyframes dp{0%{transform:translateY(-90px);opacity:0}12%{opacity:1}64%{transform:translateY(0);opacity:1}67%,100%{transform:translateY(0);opacity:0}}
+[data-s=tea] .tea,[data-s=catch] .catch,[data-s=nap] .nap,[data-s=sleep] .sleep,[data-s=stretch] .stretch,[data-s=blanket] .blanket,[data-s=munch] .munch,[data-s=castle] .castle,[data-s=sun] .sun,[data-s=dance] .dance,[data-s=pearl] .pearl,[data-s=hum] .hum{opacity:1}
+[data-s=nap] .eo,[data-s=sleep] .eo,[data-s=blanket] .eo,[data-s=sun] .eo{display:none}
+[data-s=nap] .ec,[data-s=sleep] .ec,[data-s=blanket] .ec{display:inline}
+[data-s=catch] .mouth{display:none}
+.batsw{animation:bsw 6s ease-in-out infinite;transform-origin:0 0}
+[data-s=blanket] .batsw{animation-duration:9s}
+@keyframes bsw{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.wing{transform-box:fill-box;transform-origin:100% 30%;transform:scaleX(.15)}
+[data-s=stretch] .wing{animation:wg 5s ease-in-out infinite}
+@keyframes wg{0%,100%{transform:scaleX(.15)}35%,60%{transform:scaleX(1)}}
+.seg{animation:sg 2.4s ease-in-out infinite}
+.seg:nth-child(2){animation-delay:.2s}.seg:nth-child(3){animation-delay:.4s}.seg:nth-child(4){animation-delay:.6s}
+@keyframes sg{50%{transform:translateY(-4px)}}
+[data-s=nap] .seg{animation-duration:6s}
+[data-s=crawl] .move{animation:mv 26s ease-in-out infinite}
+@keyframes mv{0%,100%{transform:translateX(0)}50%{transform:translateX(38px)}}
+.head{transform-box:fill-box;transform-origin:30% 90%}
+[data-s=munch] .head{animation:mh 1.6s ease-in-out infinite}
+@keyframes mh{50%{transform:rotate(8deg)}}
+.bite{animation:bt 9s steps(1) infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bt{0%{transform:scale(1)}33%{transform:scale(.8)}66%{transform:scale(.6)}}
+[data-s=walk] .move{animation:cw 18s ease-in-out infinite}
+@keyframes cw{0%,100%{transform:translateX(0)}50%{transform:translateX(-50px)}}
+.leg{transform-box:fill-box;transform-origin:50% 0}
+[data-s=walk] .l1{animation:lg .5s ease-in-out infinite}
+[data-s=walk] .l2{animation:lg .5s ease-in-out infinite reverse}
+@keyframes lg{50%{transform:rotate(14deg)}}
+.claw{transform-box:fill-box;transform-origin:100% 100%}
+.clr{transform-origin:0 100%}
+[data-s=castle] .clr{animation:tap 1.2s ease-in-out infinite}
+@keyframes tap{50%{transform:rotate(22deg)}}
+.rock{transform-box:fill-box;transform-origin:50% 100%}
+[data-s=dance] .rock{animation:rk 1.4s ease-in-out infinite}
+@keyframes rk{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+[data-s=nap] .rock{animation:rk2 6s ease-in-out infinite}
+@keyframes rk2{50%{transform:rotate(3deg)}}
+.lid{transform-box:fill-box;transform-origin:90% 100%}
+[data-s=pearl] .lid{animation:ld 7s ease-in-out infinite}
+@keyframes ld{0%,12%,88%,100%{transform:none}30%,70%{transform:translateY(-12px) rotate(-10deg)}}
+[data-s=hum] .lid{animation:hm 1.1s ease-in-out infinite}
+@keyframes hm{50%{transform:translateY(-3px)}}
+.ant{transform-box:fill-box;transform-origin:50% 100%}
+.ant-d{transform-origin:50% 0}
+.f-hop .fx{animation:hop .8s ease-out}
+@keyframes hop{30%{transform:translateY(-12px) scale(.96,1.05)}55%{transform:translateY(0) scale(1.05,.95)}70%{transform:translateY(-3px)}100%{transform:none}}
+.f-tilt .fx{animation:tilt 1.8s ease-in-out}
+@keyframes tilt{30%,70%{transform:rotate(-7deg)}}
+.f-look .pup{animation:look 2s ease-in-out}
+@keyframes look{20%,40%{transform:translateX(-2.5px)}60%,80%{transform:translateX(2.5px)}}
+.f-wig .ant{animation:wig .45s ease-in-out 3}
+@keyframes wig{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+.f-wave .claw{animation:wave .6s ease-in-out 3}
+@keyframes wave{50%{transform:rotate(-24deg)}}
+.f-joy .fx{animation:hop .8s ease-out 2}
+.heart{animation:hr 1.6s ease-out forwards;transform-box:fill-box;transform-origin:center}
+@keyframes hr{0%{opacity:0;transform:translateY(0) scale(.4)}20%{opacity:1;transform:translateY(-6px) scale(1.1)}100%{opacity:0;transform:translateY(-40px) scale(.9)}}
+</style>
+
+<script>
+{
+/* ---------- миры и существа ---------- */
+const WORLDS={
+ jungle:{name:'Джунгли',where:'в твоих джунглях',thanks:'Джунгли благодарят тебя.',hint:'Помедитируй немного — и в джунглях кто-нибудь поселится',setup:'Устройся поудобнее и слушай тропический дождь. Можно закрыть глаза — таймер мягко позовёт в конце.',sound:'rain',theme:'#2f5d55',card:'#2f5d55',rain:[55,110]},
+ beach:{name:'Пляж',where:'на твоём пляже',thanks:'Море благодарит тебя.',hint:'Помедитируй немного — и на пляже кто-нибудь появится',setup:'Устройся поудобнее и слушай, как набегают волны. Можно закрыть глаза — таймер мягко позовёт в конце.',sound:'waves',theme:'#eeb08f',card:'#f1d9a7',rain:[0,0]}
+};
+const CR=[
+ {id:'frog',w:'jungle',name:'Лягушка Кувшинка',v:'поселилась',min:1,layer:'pond',pos:[200,644],box:'-66 -104 132 112',cs:'tea',
+  desc:'Любит тёплый чай под шум дождя и ловит капли языком.',states:['tea','catch','nap'],fid:['hop','look','tilt']},
+ {id:'cat',w:'jungle',name:'Гусеница Пуговка',v:'поселилась',min:30,layer:'top',pos:[112,225],box:'-86 -52 128 58',cs:'munch',
+  desc:'Никуда не спешит. Жуёт листики и дремлет прямо на ветке.',states:['crawl','munch','nap'],fid:['look','wig','hop']},
+ {id:'bat',w:'jungle',name:'Летучая мышь Тихоня',v:'поселилась',min:90,layer:'top',pos:[288,232],box:'-86 -6 172 120',cs:'sleep',
+  desc:'Спит почти всегда. Иногда сладко потягивается и укрывается листиком.',states:['sleep','stretch','blanket'],fid:['wig','look']},
+ {id:'crab',w:'beach',name:'Краб Бублик',v:'поселился',min:1,layer:'sand',pos:[140,618],box:'-66 -72 166 78',cs:'castle',
+  desc:'Строит песочные замки и гуляет боком вдоль прибоя.',states:['castle','walk','nap'],fid:['wave','look','wig']},
+ {id:'star',w:'beach',name:'Морская звезда Искорка',v:'поселилась',min:30,layer:'sand',pos:[262,540],box:'-52 -82 104 88',cs:'sun',
+  desc:'Загорает в тёмных очках и пританцовывает под шум волн.',states:['sun','dance','nap'],fid:['tilt','look','hop']},
+ {id:'shell',w:'beach',name:'Ракушка Жемчужка',v:'поселилась',min:90,layer:'sand',pos:[300,650],box:'-48 -80 96 88',cs:'pearl',
+  desc:'Застенчивая. Иногда приоткрывается и показывает свою жемчужину.',states:['pearl','hum','nap'],fid:['look','hop']}
+];
+const MSGS=['Что вкусного ты сегодня ел?','Отлично стараешься!','Сделай вдох поглубже… и медленный выдох','Плечи можно опустить пониже','Ты молодец, что нашёл это время для себя','Что сегодня было самым приятным?','Здесь некуда спешить','Позволь мыслям проплывать, как облакам','Ты делаешь достаточно','Как там твоя спина? Можно сесть удобнее','Вспомни чей-то добрый поступок','Улыбнись чуть-чуть — просто так','Чему ты сегодня порадовался?','Каждый выдох немного легче','Отпусти челюсть, расслабь лоб','Ты в безопасности, здесь тихо','Какой запах ты любишь больше всего?','Можно ничего не делать — это тоже правильно','Ты уже прошёл долгий путь','Заметь, где в теле сейчас тепло','Спасибо, что заботишься о себе','Ты справляешься лучше, чем думаешь','Кого бы ты хотел обнять?','Ещё немного тишины','Сегодня был непростой день? Здесь можно выдохнуть','Что-то хорошее обязательно случится','Всё, что нужно сейчас, — просто быть'];
+const WMSGS={
+ jungle:['Послушай, как капли стучат по листьям','Кто-то в джунглях тоже сейчас отдыхает','Дождь смывает лишнее','Кувшинка шлёт тебе привет','Тёплый чай был бы кстати, правда?','Пусть дождь звучит, а мысли отдыхают','Подыши вместе с дождём'],
+ beach:['Послушай, как волны приходят и уходят','Вдох — волна набегает. Выдох — отступает','Песок тёплый, можно никуда не спешить','Бублик передаёт тебе привет','Представь солнце на коже','Пусть тревоги уносит отливом','Солёный ветер и тишина','Даже море иногда отдыхает в штиль']
+};
+const DURS=[3,5,10,15,20];
+const KEY='jungle.v1';
+const $=i=>document.getElementById(i);
+
+/* ---------- сохранение (с переносом старого прогресса) ---------- */
+let S={world:'jungle',w:{jungle:{sec:0,unl:[]},beach:{sec:0,unl:[]}},sessions:0,dur:10,vol:.7,msgs:true};
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(d){if(!d.w&&d.totalSec!=null){d.w={jungle:{sec:d.totalSec,unl:d.unlocked||[]}};delete d.totalSec;delete d.unlocked}
+  S=Object.assign(S,d);S.w=Object.assign({jungle:{sec:0,unl:[]},beach:{sec:0,unl:[]}},d.w||{});if(!WORLDS[S.world])S.world='jungle'}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const W=()=>S.w[S.world];
+S.test=false;
+const isUnl=(w,id)=>!!S.test||S.w[w].unl.includes(id);
+const unlCount=w=>inWorld(w).filter(c=>isUnl(w,c.id)).length;
+const mins=(w=S.world)=>Math.floor(S.w[w].sec/60);
+const totalMins=()=>Math.floor(Object.values(S.w).reduce((a,b)=>a+b.sec,0)/60);
+const inWorld=(w=S.world)=>CR.filter(c=>c.w===w);
+
+/* ---------- рисунки существ ---------- */
+const Z=(x,y,col='#f4f1e6')=>`<g class="zz" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M${x} ${y}h7l-7 7h7"/><path d="M${x+6} ${y-8}h6l-6 6h6"/><path d="M${x+12} ${y-15}h5l-5 5h5"/></g>`;
+const NOTE=(x,y,col)=>`<g class="note" fill="${col}"><g><ellipse cx="${x}" cy="${y}" rx="4" ry="3"/><path d="M${x+3.5} ${y}v-13l6 3" stroke="${col}" stroke-width="1.8" fill="none"/></g><g><ellipse cx="${x+12}" cy="${y-6}" rx="3.5" ry="2.6"/><path d="M${x+15} ${y-6}v-11" stroke="${col}" stroke-width="1.8"/></g></g>`;
+const SPARK=(pts)=>`<g fill="#fff8d6">${pts.map(([x,y])=>`<path class="twk" d="M${x} ${y-6}L${x+1.5} ${y-1.5}L${x+6} ${y}L${x+1.5} ${y+1.5}L${x} ${y+6}L${x-1.5} ${y+1.5}L${x-6} ${y}L${x-1.5} ${y-1.5}Z"/>`).join('')}</g>`;
+const blush=(a,b,y,r)=>`<circle cx="${a}" cy="${y}" r="${r}" fill="#f2a6a0" opacity=".8"/><circle cx="${b}" cy="${y}" r="${r}" fill="#f2a6a0" opacity=".8"/>`;
+const eye=(x,y,r,pr)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><g class="pup"><circle cx="${x+.6}" cy="${y+.6}" r="${pr}" fill="#2d2a26"/><circle cx="${x+pr*.5}" cy="${y-pr*.4}" r="${pr*.35}" fill="#fff"/></g>`;
+function star(R,r,cy){let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,k=i%2?r:R;d+=(i?'L':'M')+(Math.cos(a)*k).toFixed(1)+' '+(cy+Math.sin(a)*k).toFixed(1)}return d+'Z'}
+const ART={
+frog:()=>`<g class="breathe">
+<ellipse cx="-40" cy="-4" rx="17" ry="7" fill="#7cc178"/><ellipse cx="40" cy="-4" rx="17" ry="7" fill="#7cc178"/>
+<ellipse cx="0" cy="-40" rx="52" ry="40" fill="#8fd18a"/><ellipse cx="0" cy="-28" rx="32" ry="24" fill="#e6f4c9"/>
+<circle cx="-26" cy="-76" r="15" fill="#8fd18a"/><circle cx="26" cy="-76" r="15" fill="#8fd18a"/>
+<g class="eo">${eye(-26,-77,8,4.5)}${eye(26,-77,8,4.5)}</g>
+<g class="ec" fill="none" stroke="#2d2a26" stroke-width="2.2" stroke-linecap="round"><path d="M-33 -76Q-26 -82 -19 -76"/><path d="M19 -76Q26 -82 33 -76"/></g>
+<path class="mouth" d="M-10 -58Q0 -50 10 -58" fill="none" stroke="#2d2a26" stroke-width="2.2" stroke-linecap="round"/>
+<ellipse class="p catch" cx="0" cy="-56" rx="6" ry="4" fill="#2d2a26"/>
+${blush(-35,35,-58,5)}
+<g class="p tea"><path class="steam" d="M-4 -40q-4 -6 0 -12" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/><path class="steam" d="M4 -42q4 -6 0 -12" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/><rect x="-11" y="-36" width="22" height="19" rx="5" fill="#e9a36b"/><rect x="-11" y="-36" width="22" height="5" rx="2" fill="#c98251"/><path d="M11 -31q8 4 0 10" stroke="#e9a36b" stroke-width="3.5" fill="none"/></g>
+<ellipse cx="-20" cy="-22" rx="9" ry="6" fill="#8fd18a"/><ellipse cx="20" cy="-22" rx="9" ry="6" fill="#8fd18a"/>
+<g class="p catch"><rect class="tongue" x="-2.5" y="-112" width="5" height="56" rx="2.5" fill="#f28b9b"/><path class="drop" d="M0 -124q5 8 0 11q-5 -3 0 -11z" fill="#bfe3e6"/></g>
+<g class="p nap">${Z(30,-100)}</g>
+</g>`,
+cat:()=>`<g class="move">
+<g fill="#9ccf63"><circle class="seg" cx="-68" cy="-11" r="10"/><circle class="seg" cx="-52" cy="-12" r="10.5" fill="#b4dd72"/><circle class="seg" cx="-35" cy="-12" r="11"/><circle class="seg" cx="-18" cy="-12" r="11.5" fill="#b4dd72"/></g>
+<g fill="#5f9e57"><circle cx="-68" cy="-1" r="2.5"/><circle cx="-52" cy="-1" r="2.5"/><circle cx="-35" cy="-1" r="2.5"/><circle cx="-18" cy="-1" r="2.5"/></g>
+<g class="p munch"><g class="bite"><ellipse cx="22" cy="-10" rx="11" ry="7" fill="#6fae6a" transform="rotate(-20 22 -10)"/><path d="M14 -6L30 -14" stroke="#86c070" stroke-width="1.5"/></g></g>
+<g class="head"><g class="ant"><path d="M-6 -27L-11 -41" stroke="#5c4033" stroke-width="2" stroke-linecap="round"/><circle cx="-11" cy="-42" r="2.8" fill="#f2a6a0"/></g><g class="ant"><path d="M6 -27L11 -41" stroke="#5c4033" stroke-width="2" stroke-linecap="round"/><circle cx="11" cy="-42" r="2.8" fill="#f2a6a0"/></g>
+<circle cx="0" cy="-17" r="14" fill="#c6e68a"/>
+<g class="eo"><g class="pup"><circle cx="-5" cy="-19" r="2.4" fill="#2d2a26"/><circle cx="6" cy="-19" r="2.4" fill="#2d2a26"/></g></g>
+<g class="ec" fill="none" stroke="#2d2a26" stroke-width="1.8" stroke-linecap="round"><path d="M-8 -19q3 2.5 6 0"/><path d="M3 -19q3 2.5 6 0"/></g>
+<path d="M-3 -12q3.5 3 7 0" fill="none" stroke="#2d2a26" stroke-width="1.6" stroke-linecap="round"/>${blush(-10,11,-13,2.6)}</g>
+<g class="p nap">${Z(10,-44)}</g>
+</g>`,
+bat:()=>`<g class="batsw">
+<path d="M-6 0V14M6 0V14" stroke="#4a3f5c" stroke-width="3.2" stroke-linecap="round"/>
+<g class="p stretch"><path class="wing" d="M-18 28Q-58 8 -80 44Q-66 42 -62 56Q-50 46 -40 58Q-32 44 -18 54Z" fill="#5b4b73"/><g transform="scale(-1 1)"><path class="wing" d="M-18 28Q-58 8 -80 44Q-66 42 -62 56Q-50 46 -40 58Q-32 44 -18 54Z" fill="#5b4b73"/></g></g>
+<ellipse cx="0" cy="46" rx="26" ry="33" fill="#5b4b73"/><ellipse cx="0" cy="44" rx="16" ry="24" fill="#8a77a6"/>
+<path class="ant ant-d" d="M-15 92L-19 109L-6 97Z" fill="#7d6a99"/><path class="ant ant-d" d="M15 92L19 109L6 97Z" fill="#7d6a99"/>
+<circle cx="0" cy="82" r="19" fill="#7d6a99"/>
+<g class="eo"><g class="pup"><circle cx="-7" cy="80" r="3.4" fill="#2d2a26"/><circle cx="7" cy="80" r="3.4" fill="#2d2a26"/><circle cx="-6" cy="79" r="1.1" fill="#fff"/><circle cx="8" cy="79" r="1.1" fill="#fff"/></g></g>
+<g class="ec" fill="none" stroke="#2d2a26" stroke-width="1.8" stroke-linecap="round"><path d="M-11 79q4 4 8 0"/><path d="M3 79q4 4 8 0"/></g>
+<path d="M-4 71q4 -3 8 0" fill="none" stroke="#2d2a26" stroke-width="1.6" stroke-linecap="round"/>
+${blush(-12,12,74,3.2)}
+<g class="p blanket"><ellipse cx="0" cy="50" rx="31" ry="19" fill="#6fae6a"/><path d="M-28 50H28" stroke="#86c070" stroke-width="2"/><path d="M-10 50l-8 -8M6 50l8 -8" stroke="#86c070" stroke-width="1.5"/></g>
+<g class="p sleep blanket">${Z(22,96)}</g>
+</g>`,
+crab:()=>`<g class="move"><g class="breathe">
+<g stroke="#d9634a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path class="leg l1" d="M-22 -12l-14 4l-4 8"/><path class="leg l2" d="M-28 -18l-16 2l-6 8"/><path class="leg l2" d="M22 -12l14 4l4 8"/><path class="leg l1" d="M28 -18l16 2l6 8"/></g>
+<g class="ant"><path d="M-10 -36L-13 -50" stroke="#d9634a" stroke-width="4" stroke-linecap="round"/><g class="eo">${eye(-13,-54,7,3.6)}</g><path class="ec" d="M-19 -54q6 4 12 0" fill="none" stroke="#2d2a26" stroke-width="2" stroke-linecap="round"/></g>
+<g class="ant"><path d="M10 -36L13 -50" stroke="#d9634a" stroke-width="4" stroke-linecap="round"/><g class="eo">${eye(13,-54,7,3.6)}</g><path class="ec" d="M7 -54q6 4 12 0" fill="none" stroke="#2d2a26" stroke-width="2" stroke-linecap="round"/></g>
+<ellipse cx="0" cy="-22" rx="34" ry="20" fill="#ef7d5e"/><g fill="#f59a7e"><circle cx="-14" cy="-31" r="3"/><circle cx="12" cy="-33" r="2.5"/><circle cx="20" cy="-24" r="2"/></g>
+<path d="M-6 -17q6 5 12 0" fill="none" stroke="#2d2a26" stroke-width="2" stroke-linecap="round"/>${blush(-20,20,-18,4)}
+<g class="claw"><path d="M-30 -26L-42 -36" stroke="#ef7d5e" stroke-width="6" stroke-linecap="round"/><ellipse cx="-48" cy="-44" rx="10" ry="12" fill="#ef7d5e"/><path d="M-48 -56L-47 -45" stroke="#d9634a" stroke-width="2.4" stroke-linecap="round"/></g>
+<g class="claw clr"><path d="M30 -26L42 -36" stroke="#ef7d5e" stroke-width="6" stroke-linecap="round"/><ellipse cx="48" cy="-44" rx="10" ry="12" fill="#ef7d5e"/><path d="M48 -56L47 -45" stroke="#d9634a" stroke-width="2.4" stroke-linecap="round"/></g>
+</g>
+<g class="p castle"><g transform="translate(22 0)"><path d="M58 0V-20H54V-30H62V-26H66V-30H74V-20H70V0Z" fill="#e8cf98"/><path d="M60 0v-8a4 4 0 0 1 8 0v8z" fill="#d6b77c"/><path d="M64 -30V-44" stroke="#9a6b45" stroke-width="1.5"/><path d="M64 -44l8 3l-8 3z" fill="#ef7d5e"/><g fill="#e8cf98"><circle cx="80" cy="-3" r="2"/><circle cx="50" cy="-2" r="1.5"/></g></g></g>
+<g class="p nap">${Z(30,-68,'#8a6a5a')}</g>
+</g>`,
+star:()=>`<g class="rock"><g class="breathe">
+<path d="${star(40,19,-33)}" fill="#f7a35c" stroke="#f7a35c" stroke-width="10" stroke-linejoin="round"/>
+<g fill="#fbd09a"><circle cx="0" cy="-62" r="2.5"/><circle cx="-26" cy="-42" r="2.2"/><circle cx="26" cy="-42" r="2.2"/><circle cx="-14" cy="-10" r="2"/><circle cx="14" cy="-10" r="2"/></g>
+<g class="eo">${eye(-8,-37,5.5,3)}${eye(8,-37,5.5,3)}</g>
+<g class="ec" fill="none" stroke="#2d2a26" stroke-width="2" stroke-linecap="round"><path d="M-13 -37q5 4 10 0"/><path d="M3 -37q5 4 10 0"/></g>
+<path d="M-5 -27q5 4 10 0" fill="none" stroke="#2d2a26" stroke-width="2" stroke-linecap="round"/>${blush(-15,15,-29,3.5)}
+<g class="p sun"><rect x="-16" y="-42" width="13" height="9" rx="4" fill="#3b3b4f"/><rect x="3" y="-42" width="13" height="9" rx="4" fill="#3b3b4f"/><path d="M-3 -39h6" stroke="#3b3b4f" stroke-width="2"/><path d="M-13 -40l4 -0" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".7"/></g>
+</g></g>
+<g class="p dance">${NOTE(34,-62,'#8a6a5a')}</g>
+<g class="p nap">${Z(30,-74,'#8a6a5a')}</g>`,
+shell:()=>`<g class="breathe">
+<g class="p pearl">${SPARK([[-34,-52],[36,-46],[2,-74]])}</g>
+<path d="M-36 -12Q-34 4 0 4Q34 4 36 -12Z" fill="#eeb3c3"/>
+<g class="p pearl"><circle cx="0" cy="-14" r="8" fill="#fff8ef"/><circle cx="-2.5" cy="-16.5" r="2.4" fill="#fff"/></g>
+<g class="lid"><path d="M-38 -12Q-42 -52 0 -56Q42 -52 38 -12Q0 -6 -38 -12Z" fill="#f7cfdb"/>
+<g stroke="#eeb3c3" stroke-width="2" fill="none" stroke-linecap="round"><path d="M-6 -12L-26 -46"/><path d="M6 -12L26 -46"/><path d="M-2 -14L-10 -52"/><path d="M2 -14L10 -52"/></g>
+<g class="eo">${eye(-12,-33,6,3.3)}${eye(12,-33,6,3.3)}</g>
+<g class="ec" fill="none" stroke="#2d2a26" stroke-width="2" stroke-linecap="round"><path d="M-17 -33q5 4 10 0"/><path d="M7 -33q5 4 10 0"/></g>
+<path d="M-5 -23q5 4 10 0" fill="none" stroke="#2d2a26" stroke-width="2" stroke-linecap="round"/>${blush(-22,22,-25,3.5)}</g>
+<g class="p hum">${NOTE(30,-58,'#8a6a5a')}</g>
+<g class="p nap">${Z(26,-66,'#8a6a5a')}</g>
+</g>`};
+const boxOf=c=>c.box.split(' ').map(Number);
+function creatureSvg(c,st,cls=''){const [x,y,w,h]=boxOf(c);return`<g transform="translate(${c.pos[0]} ${c.pos[1]})"><g class="cr ${cls}" data-id="${c.id}" data-s="${st}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"/><g class="fx">${ART[c.id]()}</g></g></g>`}
+const miniSvg=c=>`<svg viewBox="${c.box}" style="background:${WORLDS[c.w].card}" aria-hidden="true"><g class="art"><g class="cr" data-s="${c.cs}">${ART[c.id]()}</g></g></svg>`;
+
+/* ---------- жизнь существ ---------- */
+const timers={};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function clearAll(){for(const k in timers)clearTimeout(timers[k])}
+function fidget(el,name){
+ el.classList.remove(...[...el.classList].filter(c=>c.startsWith('f-')));
+ void el.getBoundingClientRect();
+ el.classList.add('f-'+name);
+ clearTimeout(timers[el.dataset.id+'u']);timers[el.dataset.id+'u']=setTimeout(()=>el.classList.remove('f-'+name),2200);
+}
+function live(el,c){
+ timers[c.id]=setTimeout(function st(){const o=c.states.filter(s=>s!==el.dataset.s);el.dataset.s=pick(o);timers[c.id]=setTimeout(st,14000+Math.random()*18000)},14000+Math.random()*18000);
+ timers[c.id+'f']=setTimeout(function fd(){if(!el.isConnected)return;if(!['nap','sleep','blanket'].includes(el.dataset.s)||Math.random()<.3)fidget(el,pick(c.fid));timers[c.id+'f']=setTimeout(fd,4500+Math.random()*7000)},2000+Math.random()*5000);
+}
+const STATE_RU={tea:'пьёт чай',catch:'ловит капли',nap:'спит',crawl:'ползёт',munch:'жуёт листик',sleep:'спит',stretch:'потягивается',blanket:'под листиком',castle:'строит замок',walk:'гуляет',sun:'загорает',dance:'танцует',pearl:'показывает жемчужину',hum:'напевает'};
+let toastT;function showToast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>e.style.opacity=0,1600)}
+function pet(el){
+ const c=CR.find(x=>x.id===el.dataset.id);if(!c)return;
+ fidget(el,'joy');
+ const [,y]=boxOf(c),g=el.parentNode;
+ g.insertAdjacentHTML('beforeend',`<g transform="translate(${(Math.random()*20-10).toFixed(0)} ${y+4})"><path class="heart" d="M0 4C-9 -3 -11 -11 -5 -13C-2 -14 0 -11 0 -9C0 -11 2 -14 5 -13C11 -11 9 -3 0 4Z" fill="#f28b9b"/></g>`);
+ const h=g.lastElementChild;setTimeout(()=>h.remove(),1700);
+ if(S.test){el.dataset.s=c.states[(c.states.indexOf(el.dataset.s)+1)%c.states.length];showToast(c.name+': '+(STATE_RU[el.dataset.s]||el.dataset.s))}
+ else if(['nap','sleep'].includes(el.dataset.s)){el.dataset.s=c.states.find(s=>s!=='nap'&&s!=='sleep')}
+}
+document.querySelectorAll('.scene').forEach(s=>s.addEventListener('click',e=>{const el=e.target.closest('.cr');if(el)pet(el)}));
+
+function renderWorld(fresh=[]){
+ clearAll();$('top').innerHTML=$('pond').innerHTML=$('sand').innerHTML='';
+ for(const c of CR){
+  if(!isUnl(c.w,c.id))continue;
+  const st=pick(c.states);
+  $(c.layer).insertAdjacentHTML('beforeend',creatureSvg(c,st,fresh.includes(c.id)?'arrive':''));
+  live($(c.layer).lastElementChild.firstElementChild,c);
+ }
+ const wd=WORLDS[S.world];
+ $('hint').textContent=wd.hint;$('hint').hidden=unlCount(S.world)>0;
+ updateProg();
+}
+function applyWorld(){
+ const wd=WORLDS[S.world];
+ document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on',s.id==='sc-'+S.world));
+ document.body.classList.toggle('beach',S.world==='beach');
+ $('app').style.background=wd.theme;
+ document.querySelector('meta[name=theme-color]').content=wd.theme;
+ rainN=wd.rain[ses.run?1:0];rainN?startRain():(stopRain(),cx.clearRect(0,0,cv.width,cv.height));
+ renderWorld();
+}
+function progInfo(w=S.world){
+ if(S.test)return{t:'<b>Тестовый режим</b> · все жители открыты',p:100};
+ const list=inWorld(w),n=list.find(c=>!S.w[w].unl.includes(c.id)),m=mins(w);
+ if(!n)return{t:`Все жители в сборе · <b>${m}</b> мин тишины`,p:100};
+ const prev=list[list.indexOf(n)-1],from=prev?prev.min:0;
+ return{t:S.w[w].unl.length?`Новый друг через <b>${Math.max(1,n.min-m)}</b> мин`:`Первый житель — после первой медитации`,p:Math.min(100,(m-from)/(n.min-from)*100)};
+}
+function updateProg(){const i=progInfo();$('progText').innerHTML=i.t;$('progBar').style.width=i.p+'%'}
+
+/* ---------- дождь (canvas) ---------- */
+const cv=$('rain'),cx=cv.getContext('2d');let drops=[],rainN=55,rafId=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function sizeRain(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0)}
+function mk(w,h,y){return{x:Math.random()*w,y:y??Math.random()*h,l:8+Math.random()*12,v:5+Math.random()*4}}
+function rain(){
+ const w=cv.clientWidth,h=cv.clientHeight;
+ while(drops.length<rainN)drops.push(mk(w,h));
+ if(drops.length>rainN)drops.length=rainN;
+ cx.clearRect(0,0,w,h);cx.strokeStyle='rgba(205,232,236,.32)';cx.lineWidth=1.2;cx.beginPath();
+ for(const d of drops){cx.moveTo(d.x,d.y);cx.lineTo(d.x-1.5,d.y+d.l);d.y+=d.v;d.x-=.3;if(d.y>h){Object.assign(d,mk(w,h,-20))}}
+ cx.stroke();rafId=rainN?requestAnimationFrame(rain):0;
+}
+function startRain(){if(reduce||rafId||!rainN)return;rafId=requestAnimationFrame(rain)}
+function stopRain(){cancelAnimationFrame(rafId);rafId=0}
+addEventListener('resize',sizeRain);
+document.addEventListener('visibilitychange',()=>{document.hidden?stopRain():startRain();if(!document.hidden&&ses.run)lock()});
+
+/* ---------- звук (Web Audio, без файлов) ---------- */
+const A={};
+function pink(ctx,sec){
+ const b=ctx.createBuffer(2,ctx.sampleRate*sec,ctx.sampleRate);
+ for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+  for(let i=0;i<d.length;i++){const w=Math.random()*2-1;b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.969*b2+w*.153852;b3=.8665*b3+w*.3104856;b4=.55*b4+w*.5329522;b5=-.7616*b5-w*.016898;d[i]=(b0+b1+b2+b3+b4+b5+b6+w*.5362)*.11;b6=w*.115926}
+  const f=Math.floor(ctx.sampleRate*.5);for(let i=0;i<f;i++){const k=i/f;d[i]=d[i]*k+d[d.length-f+i]*(1-k)}}
+ return b;
+}
+function brown(ctx,sec){const b=ctx.createBuffer(1,ctx.sampleRate*sec,ctx.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.5}return b}
+function loop(buf,type,freq,gain,offset=0){
+ const c=A.ctx,s=c.createBufferSource();s.buffer=buf;s.loop=true;
+ const f=c.createBiquadFilter();f.type=type;f.frequency.value=freq;const g=c.createGain();g.gain.value=gain;
+ s.connect(f).connect(g).connect(A.master);s.start(0,offset);A.src.push(s);return{f,g};
+}
+function audioStart(kind){
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ if(!A.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;A.ctx=new C();A.pink=pink(A.ctx,8);A.brown=brown(A.ctx,8);
+  const s=A.ctx.createBuffer(1,A.ctx.sampleRate*.12,A.ctx.sampleRate),d=s.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;A.click=s}
+ const c=A.ctx;c.resume();
+ A.master=c.createGain();A.master.gain.value=0;A.master.connect(c.destination);
+ A.master.gain.setTargetAtTime(S.vol*.9,c.currentTime,1.2);
+ A.src=[];
+ if(kind==='waves')waves();else rainSound();
+}
+function rainSound(){
+ const c=A.ctx;
+ loop(A.pink,'lowpass',1600,.7);loop(A.pink,'highpass',4000,.16,4);
+ A.dropT=setInterval(()=>{if(c.state!=='running')return;const n=Math.random()*3|0;for(let i=0;i<n;i++)drop(c.currentTime+Math.random()*.08)},80);
+ thunder(25000+Math.random()*40000);
+}
+function waves(){
+ const c=A.ctx;
+ loop(A.brown,'lowpass',260,.35);
+ const sw=loop(A.pink,'lowpass',500,.12),foam=loop(A.pink,'highpass',2500,.0,3);
+ sw.f.Q.value=.4;
+ const wave=()=>{
+  if(!A.master)return;
+  const t=c.currentTime,d=7+Math.random()*5,rise=d*(.4+Math.random()*.15),pk=.55+Math.random()*.4;
+  const ramp=(p,v0,arr)=>{p.cancelScheduledValues(t);p.setValueAtTime(v0,t);arr.forEach(([v,dt,exp])=>exp?p.exponentialRampToValueAtTime(v,t+dt):p.linearRampToValueAtTime(v,t+dt))};
+  ramp(sw.g.gain,sw.g.gain.value,[[pk,rise],[.1,d]]);
+  ramp(sw.f.frequency,Math.max(300,sw.f.frequency.value),[[1600+Math.random()*1400,rise,1],[420,d,1]]);
+  ramp(foam.g.gain,foam.g.gain.value,[[.0,rise*.8],[.1+Math.random()*.08,rise+.8],[.0,d]]);
+  A.waveT=setTimeout(wave,d*1000);
+ };
+ wave();
+}
+function drop(t){
+ const c=A.ctx,s=c.createBufferSource();s.buffer=A.click;
+ const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=1200+Math.random()*4200;f.Q.value=3+Math.random()*7;
+ const g=c.createGain(),pk=.04+Math.random()*.16;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(pk,t+.004);g.gain.exponentialRampToValueAtTime(.0005,t+.04+Math.random()*.08);
+ let out=g;if(c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=Math.random()*1.6-.8;g.connect(p);out=p}
+ s.connect(f).connect(g);out.connect(A.master);s.start(t);s.stop(t+.13);
+}
+function thunder(ms){
+ clearTimeout(A.thT);A.thT=setTimeout(()=>{
+  const c=A.ctx;if(!A.master||c.state!=='running'){thunder(30000);return}
+  const s=c.createBufferSource();s.buffer=A.brown;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=160;const g=c.createGain(),t=c.currentTime;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.55,t+1.8);g.gain.exponentialRampToValueAtTime(.001,t+7.5);
+  s.connect(f).connect(g).connect(A.master);s.start(t);s.stop(t+8);
+  thunder(50000+Math.random()*70000)},ms);
+}
+function audioStop(fade=2.5){
+ if(!A.master)return;const m=A.master,src=A.src,c=A.ctx;
+ clearInterval(A.dropT);clearTimeout(A.thT);clearTimeout(A.waveT);
+ m.gain.cancelScheduledValues(c.currentTime);m.gain.setTargetAtTime(0,c.currentTime,fade/4);
+ setTimeout(()=>{src.forEach(s=>{try{s.stop()}catch(e){}});m.disconnect()},fade*1000+200);
+ A.master=null;
+}
+function chime(){
+ if(!A.ctx)return;const c=A.ctx,t=c.currentTime;
+ [[528,.14],[792,.07],[1056,.035]].forEach(([f,v],i)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.02);g.gain.linearRampToValueAtTime(v*Math.max(.3,S.vol),t+.02+i*.02);g.gain.exponentialRampToValueAtTime(.0001,t+5);o.connect(g).connect(c.destination);o.start(t);o.stop(t+5.2)});
+}
+function setVol(v){S.vol=+v;save();if(A.master)A.master.gain.setTargetAtTime(S.vol*.9,A.ctx.currentTime,.15);$('vol1').value=$('vol2').value=$('vol3').value=S.vol}
+
+/* ---------- сессия ---------- */
+const ses={run:false,paused:false};
+let wl=null;
+async function lock(){try{if('wakeLock' in navigator)wl=await navigator.wakeLock.request('screen')}catch(e){}}
+function unlock(){try{wl&&wl.release()}catch(e){}wl=null}
+const fmt=ms=>{const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+let deck=[];
+function nextMsg(){if(!deck.length)deck=MSGS.concat(WMSGS[S.world]).sort(()=>Math.random()-.5);return deck.pop()}
+function showMsg(t){const m=$('msg');m.textContent=t;m.classList.add('show');clearTimeout(ses.hideT);ses.hideT=setTimeout(()=>m.classList.remove('show'),9000)}
+function planMsg(ms){clearTimeout(ses.msgT);ses.msgT=setTimeout(()=>{if(ses.run&&!ses.paused&&S.msgs)showMsg(nextMsg());planMsg(55000+Math.random()*55000)},ms)}
+function start(){
+ closeSheets(true);
+ ses.world=S.world;ses.total=S.dur*60000;ses.left=ses.total;ses.end=Date.now()+ses.total;ses.run=true;ses.paused=false;deck=[];
+ document.body.classList.add('in-session');$('world').classList.add('off');$('session').classList.remove('off');
+ $('btnPause').textContent='Пауза';$('timer').textContent=fmt(ses.total);$('sesBar').style.width='0%';$('vol3').value=S.vol;
+ rainN=WORLDS[S.world].rain[1];startRain();audioStart(WORLDS[S.world].sound);lock();
+ setTimeout(()=>{if(ses.run)showMsg(S.world==='beach'?'Устраивайся поудобнее и слушай волны':'Устраивайся поудобнее и слушай дождь')},1500);
+ planMsg(45000+Math.random()*20000);
+ ses.tick=setInterval(tick,250);wake();
+}
+let idleT;function wake(){$('session').classList.remove('idle');clearTimeout(idleT);if(ses.run&&!ses.paused)idleT=setTimeout(()=>$('session').classList.add('idle'),5000)}
+$('app').addEventListener('pointerdown',()=>{if(ses.run)wake()},true);
+['vol3'].forEach(i=>$(i).addEventListener('input',wake));
+function tick(){
+ if(ses.paused)return;
+ ses.left=Math.max(0,ses.end-Date.now());
+ $('timer').textContent=fmt(ses.left);$('sesBar').style.width=(100-ses.left/ses.total*100)+'%';
+ if(ses.left<=0)finish(true);
+}
+function pause(){
+ if(!ses.run)return;
+ if(!ses.paused){ses.paused=true;ses.left=Math.max(0,ses.end-Date.now());A.ctx&&A.ctx.suspend();$('btnPause').textContent='Продолжить';$('msg').classList.remove('show')}
+ else{ses.paused=false;ses.end=Date.now()+ses.left;A.ctx&&A.ctx.resume();$('btnPause').textContent='Пауза'}
+ wake();
+}
+function finish(full){
+ if(!ses.run)return;
+ if(!ses.paused)ses.left=Math.max(0,ses.end-Date.now());
+ const sec=Math.round((ses.total-ses.left)/1000);
+ ses.run=false;clearInterval(ses.tick);clearTimeout(idleT);$('session').classList.remove('idle');clearTimeout(ses.msgT);clearTimeout(ses.hideT);
+ if(A.ctx&&A.ctx.state==='suspended')A.ctx.resume();
+ if(full)chime();audioStop(full?4:1.5);unlock();rainN=WORLDS[S.world].rain[0];
+ $('msg').classList.remove('show');$('session').classList.add('off');document.body.classList.remove('in-session');
+ const fresh=[],w=ses.world;
+ if(sec>=30){S.w[w].sec+=sec;S.sessions++;for(const c of inWorld(w))if(!S.w[w].unl.includes(c.id)&&mins(w)>=c.min){S.w[w].unl.push(c.id);fresh.push(c.id)}save()}
+ ses.fresh=fresh;showDone(sec,full,fresh);
+}
+function showDone(sec,full,fresh){
+ const m=Math.round(sec/60),wd=WORLDS[ses.world];
+ $('hDone').textContent=sec<30?'Ничего страшного':full?'Отлично постарались!':'Хорошая передышка';
+ $('doneText').textContent=sec<30?'Даже минутка тишины — это уже забота о себе. Возвращайся, когда будет время.':`Ты провёл в тишине ${m>0?m+' мин':'меньше минуты'}. ${wd.thanks}`;
+ $('doneNew').innerHTML=fresh.map(id=>{const c=CR.find(x=>x.id===id);return`<div class="newc">${miniSvg(c)}<p><b style="color:var(--ink)">${c.name}</b> ${c.v} ${wd.where}!<br>${c.desc}</p></div>`}).join('');
+ $('stTotal').textContent=totalMins();$('stSes').textContent=S.sessions;
+ const i=progInfo(ses.world);$('doneProg').innerHTML=i.t;$('doneBar').style.width=i.p+'%';
+ openSheet('sDone');
+}
+
+/* ---------- листы ---------- */
+let opened=null;
+function openSheet(id){closeSheets(true);opened=$(id);opened.classList.add('open');const f=opened.querySelector('.close,.big');f&&setTimeout(()=>f.focus({preventScroll:true}),50)}
+function closeSheets(silent){
+ const was=opened;
+ document.querySelectorAll('.sheet.open').forEach(s=>s.classList.remove('open'));
+ opened=null;
+ if(silent||!was)return;
+ if(was.id==='sDone'){renderWorld(ses.fresh||[]);ses.fresh=[]}
+ if(!ses.run)$('world').classList.remove('off');
+}
+document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s||e.target.closest('[data-close]'))closeSheets()}));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&opened)closeSheets()});
+
+function renderSetup(){
+ $('setupText').textContent=WORLDS[S.world].setup;
+ $('durs').innerHTML=(S.test?[1,...DURS]:DURS).map(d=>`<button class="chip" data-d="${d}" aria-pressed="${d===S.dur}">${d} мин</button>`).join('');
+ $('vol1').value=$('vol2').value=$('vol3').value=S.vol;$('msg1').checked=$('msg2').checked=S.msgs;if($('test1'))$('test1').checked=!!S.test;
+}
+$('durs').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;S.dur=+b.dataset.d;save();renderSetup()});
+['vol1','vol2','vol3'].forEach(i=>$(i).addEventListener('input',e=>setVol(e.target.value)));
+$('test1')&&$('test1').addEventListener('change',e=>{S.test=e.target.checked;save();renderWorld()});
+['msg1','msg2'].forEach(i=>$(i).addEventListener('change',e=>{S.msgs=e.target.checked;save();$('msg1').checked=$('msg2').checked=S.msgs}));
+function renderCards(){
+ $('cards').innerHTML=Object.keys(WORLDS).map(w=>`<h3 class="grp">${WORLDS[w].name}</h3><div class="cards">`+inWorld(w).map(c=>{const on=isUnl(w,c.id);return`<div class="card ${on?'':'locked'}">${miniSvg(c)}<div><h3>${on?c.name:'Пока секрет'}</h3><p>${on?c.desc:`Придёт, когда наберётся ${c.min} мин тишины здесь (сейчас ${mins(w)})`}</p></div></div>`}).join('')+'</div>').join('');
+}
+const SWATCH={jungle:'linear-gradient(#2f5d55 0 55%,#2e6c78 55%)',beach:'linear-gradient(#f4c19d 0 40%,#5fa8b5 40% 65%,#f1d9a7 65%)'};
+function renderWorlds(){
+ $('worlds').innerHTML=Object.entries(WORLDS).map(([k,wd])=>{const n=unlCount(k),t=inWorld(k).length;return`<button class="wcard" data-w="${k}" aria-pressed="${k===S.world}"><div class="sw" style="background:${SWATCH[k]}"></div><div><b>${wd.name}</b><span>${wd.sound==='rain'?'Тропический дождь':'Шум волн'} · жителей ${n} из ${t} · ${mins(k)} мин${k===S.world?' · ты здесь':''}</span></div></button>`}).join('');
+}
+$('worlds').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;S.world=b.dataset.w;save();applyWorld();closeSheets()});
+$('btnMed').addEventListener('click',()=>{renderSetup();openSheet('sSetup')});
+$('btnStart').addEventListener('click',start);
+$('btnPause').addEventListener('click',pause);
+$('btnStop').addEventListener('click',()=>finish(false));
+$('btnWorld').addEventListener('click',()=>{renderWorlds();openSheet('sWorld')});
+$('btnCol').addEventListener('click',()=>{renderCards();openSheet('sCol')});
+$('btnSet').addEventListener('click',()=>{renderSetup();$('btnReset').textContent='Сбросить';openSheet('sSet')});
+$('btnReset').addEventListener('click',e=>{
+ const b=e.currentTarget;
+ if(b.textContent!=='Точно сбросить?'){b.textContent='Точно сбросить?';return}
+ for(const k in S.w)S.w[k]={sec:0,unl:[]};S.sessions=0;save();renderWorld();b.textContent='Готово';
+});
+
+/* ---------- старт ---------- */
+sizeRain();applyWorld();
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}
+</script>
+</body>
+</html>

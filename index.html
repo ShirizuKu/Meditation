@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Тихие джунгли</title>
-<meta name="claude:search" content="Тихие джунгли — уютное приложение для медитации и снятия стресса. Пользователь выбирает мир (ночные джунгли с дождём или пляж с волнами), время и слушает природные звуки. За минуты медитации открываются существа: лягушка, гусеница, летучая мышь, краб, морская звезда и ракушка; их можно погладить касанием. Похоже на таймер медитации с маленьким миром-питомцем.">
+<meta name="claude:search" content="Тихие джунгли — уютное приложение для медитации и снятия стресса. Пользователь выбирает мир (ночные джунгли с дождём, пляж с волнами или горы с ветром), время и режим (обычный, для сна или дыхательная практика), время и слушает природные звуки. За минуты медитации открываются существа: лягушка, гусеница, летучая мышь, краб, морская звезда, ракушка, ёжик, козлик и снежный барс; их можно погладить касанием. Похоже на таймер медитации с маленьким миром-питомцем.">
 <meta name="theme-color" content="#2f5d55">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -21,6 +21,7 @@
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--soft);font:16px/1.5 Nunito,ui-rounded,"SF Pro Rounded",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;transition:background 1.5s}
 body.beach{background:#c99f78}
+body.mount{background:#27305a}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -53,6 +54,11 @@ body.in-session #dim{opacity:.28}
 .bird{animation:bd 30s ease-in-out infinite}
 @keyframes bd{0%,100%{transform:translate(0,0)}50%{transform:translate(70px,-20px)}}
 .palm{animation:swa 8s ease-in-out infinite;transform-origin:84px 450px}
+.snow{animation:snow 15s linear infinite;opacity:0}
+@keyframes snow{0%{transform:translate(0,0);opacity:0}10%{opacity:.85}100%{transform:translate(30px,560px);opacity:0}}
+.flame{animation:fl 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes fl{0%,100%{transform:scale(1,1)}40%{transform:scale(.9,1.12)}70%{transform:scale(1.06,.92)}}
+.fglow{animation:gl 2.6s ease-in-out infinite}
 </style>
 <div id="app">
 <svg id="sc-jungle" class="scene" viewBox="0 0 400 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -101,6 +107,34 @@ body.in-session #dim{opacity:.28}
 <g class="palm"><path d="M84 450 Q40 410 -10 440 Q40 428 84 458 Z" fill="#4f8a5c"/><path d="M84 450 Q60 390 10 380 Q60 400 80 456 Z" fill="#5f9e57"/><path d="M84 450 Q110 390 170 390 Q120 404 90 456 Z" fill="#5f9e57"/><path d="M84 450 Q140 430 180 470 Q130 446 88 458 Z" fill="#4f8a5c"/><path d="M84 450 Q90 400 70 360 Q100 400 90 454 Z" fill="#6fae6a"/><circle cx="78" cy="460" r="7" fill="#7a5536"/><circle cx="92" cy="462" r="7" fill="#6a472d"/></g>
 <g id="sand"></g>
 </svg>
+<svg id="sc-mount" class="scene" viewBox="0 0 400 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="msky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27305a"/><stop offset=".5" stop-color="#565c96"/><stop offset=".8" stop-color="#b892b4"/></linearGradient>
+<radialGradient id="mglow"><stop offset="0" stop-color="#ffc77a" stop-opacity=".55"/><stop offset="1" stop-color="#ffc77a" stop-opacity="0"/></radialGradient></defs>
+<rect width="400" height="760" fill="url(#msky)"/>
+<g fill="#fff8e0"><circle class="glint" cx="30" cy="40" r="1.5" style="animation-delay:0s"/><circle class="glint" cx="80" cy="150" r="1.2" style="animation-delay:0.7s"/><circle class="glint" cx="140" cy="60" r="1.8" style="animation-delay:1.4s"/><circle class="glint" cx="200" cy="120" r="1.2" style="animation-delay:2s"/><circle class="glint" cx="240" cy="40" r="1.5" style="animation-delay:0.3s"/><circle class="glint" cx="370" cy="60" r="1.4" style="animation-delay:1.1s"/><circle class="glint" cx="360" cy="190" r="1.2" style="animation-delay:2.4s"/><circle class="glint" cx="30" cy="230" r="1.3" style="animation-delay:1.7s"/><circle class="glint" cx="180" cy="220" r="1.1" style="animation-delay:0.9s"/><circle class="glint" cx="270" cy="180" r="1.3" style="animation-delay:2.8s"/><circle class="glint" cx="110" cy="20" r="1.1" style="animation-delay:1.9s"/></g>
+<circle cx="300" cy="120" r="36" fill="#f6ecd2" opacity=".1"/><circle cx="300" cy="120" r="22" fill="#f6ecd2" opacity=".95"/><circle cx="293" cy="114" r="4" fill="#e6dcc0"/><circle cx="306" cy="127" r="3" fill="#e6dcc0"/>
+<g transform="translate(0 -84)">
+<path d="M-20 480L40 370L80 405L150 280L210 385L250 335L310 415L362 300L420 400V600H-20Z" fill="#7479ad"/>
+<g fill="#eef0fa"><path d="M150 280L129 318L141 311L151 322L162 309L172 318Z"/><path d="M362 300L341 336L352 330L362 340L372 328L384 336Z"/><path d="M250 335L238 352L247 349L255 355L262 349Z"/><path d="M40 370L27 393L37 389L44 396L52 389Z"/></g>
+<g class="cloud" style="animation-duration:70s"><ellipse cx="110" cy="420" rx="90" ry="12" fill="#d9c7e3" opacity=".35"/><ellipse cx="320" cy="455" rx="70" ry="10" fill="#d9c7e3" opacity=".3"/></g>
+<path d="M-20 545L58 435L108 485L172 400L240 505L300 445L362 505L420 465V620H-20Z" fill="#4d5888"/>
+<g fill="#dfe3f3" opacity=".9"><path d="M172 400L153 428L165 421L174 431L184 420L191 427Z"/><path d="M58 435L44 456L54 451L62 459L70 451L75 457Z"/><path d="M300 445L288 462L297 458L304 464L311 458Z"/></g>
+<g fill="#2f4a5a"><path d="M14 502L-1 543H6L-6 566H34L22 543H29Z"/><path d="M44 520L32 553H37L27 572H61L51 553H56Z"/><path d="M70 528L60 554H65L57 568H83L75 554H80Z"/><path d="M340 508L326 545H332L321 566H359L348 545H354Z"/><path d="M368 502L351 547H359L346 572H390L377 547H385Z"/><path d="M396 520L384 551H390L381 568H411L402 551H408Z"/><path d="M196 530L189 549H192L186 560H206L200 549H203Z"/><path d="M222 538L216 553H219L214 562H230L225 553H228Z"/></g>
+<path d="M-20 578Q120 550 220 566T420 560V900H-20Z" fill="#3f6b5c"/>
+<path d="M-20 600Q80 586 160 598T320 590T420 596V610Q340 604 260 612T100 613T-20 616Z" fill="#8fc4d6"/>
+<g class="glint" stroke="#e6f6fa" stroke-width="2" stroke-linecap="round" opacity=".8"><path d="M40 604h14M150 603h10M250 604h16M350 598h10"/></g>
+<path d="M-20 640Q100 622 200 634T420 628V900H-20Z" fill="#4b7a64"/>
+<g fill="#f7cdd8"><circle cx="40" cy="720" r="2.5"/><circle cx="210" cy="660" r="2"/><circle cx="360" cy="690" r="2.5"/><circle cx="160" cy="740" r="2"/></g>
+<g fill="#f6e7a0"><circle cx="90" cy="740" r="2"/><circle cx="330" cy="740" r="2"/><circle cx="20" cy="660" r="2"/></g>
+<path d="M238 642Q244 582 268 562Q298 542 330 556Q354 578 358 642Z" fill="#6f7590"/><path d="M262 568Q296 548 326 562" stroke="#8d93ad" stroke-width="4" fill="none" stroke-linecap="round"/>
+<ellipse cx="250" cy="716" rx="72" ry="18" fill="#5f6580"/><ellipse cx="250" cy="708" rx="64" ry="12" fill="#7f86a2"/>
+<circle class="fglow" cx="62" cy="660" r="60" fill="url(#mglow)"/>
+<g transform="translate(62 672)"><path d="M-18 4L16 -4M-16 -4L18 4" stroke="#7a5536" stroke-width="6" stroke-linecap="round"/>
+<path class="flame" d="M0 -2C-14 -6 -10 -22 0 -34C2 -24 12 -20 10 -10C9 -4 5 -2 0 -2Z" fill="#f29a52"/><path class="flame" style="animation-delay:.3s" d="M0 -2C-7 -4 -6 -14 0 -22C2 -14 7 -12 5 -6C4 -3 3 -2 0 -2Z" fill="#fbd36b"/></g>
+<g fill="#fff"><circle class="snow" cx="40" cy="-10" r="2" style="animation-delay:0s;animation-duration:16s"/><circle class="snow" cx="120" cy="-20" r="1.6" style="animation-delay:4s;animation-duration:13s"/><circle class="snow" cx="200" cy="-5" r="2.2" style="animation-delay:8s;animation-duration:18s"/><circle class="snow" cx="280" cy="-15" r="1.8" style="animation-delay:2s;animation-duration:15s"/><circle class="snow" cx="350" cy="-10" r="2" style="animation-delay:6s;animation-duration:17s"/><circle class="snow" cx="90" cy="-30" r="1.4" style="animation-delay:11s;animation-duration:14s"/><circle class="snow" cx="240" cy="-25" r="1.6" style="animation-delay:13s;animation-duration:16s"/><circle class="snow" cx="320" cy="-30" r="1.3" style="animation-delay:9s;animation-duration:12s"/></g>
+<g id="peak"></g>
+</g>
+</svg>
 <canvas id="rain"></canvas>
 <div id="toast" style="position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 84px);transform:translateX(-50%);background:rgba(13,31,28,.7);color:#f4f1e6;padding:8px 16px;border-radius:16px;font-size:14px;opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap;z-index:5"></div>
 <div id="dim"></div>
@@ -120,6 +154,24 @@ body.in-session #dim{opacity:.28}
 .big{display:block;width:100%;max-width:340px;margin:0 auto;padding:16px 24px;border-radius:30px;background:var(--cream);color:var(--ink);font-weight:800;font-size:19px;box-shadow:0 6px 0 #c9b98f}
 .big:active{transform:translateY(3px);box-shadow:0 3px 0 #c9b98f}
 .ui>.bottom{pointer-events:none}.bottom>*{pointer-events:auto}
+.brow{display:flex;gap:10px;max-width:360px;margin:0 auto}
+.brow .big{flex:1;margin:0;padding:16px 12px}
+.big2{flex:none;padding:0 18px;border-radius:30px;background:rgba(13,31,28,.55);font-weight:800;font-size:17px;margin-bottom:6px}
+.row label small{display:block;font-size:13px;color:var(--muted);line-height:1.3;margin-top:2px}
+.tcard{display:block;width:100%;text-align:left;background:#efe3c4;border-radius:18px;padding:12px 14px;color:var(--ink);border:3px solid transparent}
+.tcard[aria-pressed=true]{border-color:#5f9e57}
+.tcard b{display:block;font-size:17px;font-weight:800}
+.tcard span{font-size:14px;color:var(--muted);line-height:1.35}
+#breath{position:absolute;left:50%;top:50%;width:260px;height:260px;margin:-130px 0 0 -130px;display:grid;place-items:center;pointer-events:none!important}
+#breath[hidden]{display:none}
+#breath>*{grid-area:1/1}
+.bring{width:100%;height:100%;border-radius:50%;border:2px dashed rgba(255,255,255,.35)}
+#ball{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.42),rgba(255,255,255,.12) 70%);box-shadow:0 0 40px rgba(255,255,255,.15);transform:scale(.5)}
+.btxt{text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+#bLabel{font-size:24px;font-weight:800}
+#bCount{font-size:18px;opacity:.8;font-variant-numeric:tabular-nums}
+body.sleep.in-session #dim{opacity:.86}
+body.sleep #session .top{opacity:.4}
 </style>
 <div class="ui" id="world">
  <div class="bar">
@@ -130,7 +182,7 @@ body.in-session #dim{opacity:.28}
  </div>
  <div class="bottom">
   <div class="hint" id="hint" hidden></div>
-  <button class="big" id="btnMed">Медитировать</button>
+  <div class="brow"><button class="big" id="btnMed">Медитировать</button><button class="big2" id="btnBreath">Подышать</button></div>
  </div>
 </div>
 
@@ -155,6 +207,7 @@ body.beach #timer{text-shadow:0 2px 3px rgba(120,60,30,.45),0 0 18px rgba(120,60
 <div class="ui off" id="session">
  <div class="top"><div id="timer">10:00</div><div class="track"><i id="sesBar"></i></div></div>
  <div id="msg" aria-live="polite"></div>
+ <div id="breath" hidden><div class="bring"></div><div id="ball"></div><div class="btxt"><div id="bLabel"></div><div id="bCount"></div></div></div>
  <div class="tap">Коснись экрана, чтобы показать кнопки</div>
  <div class="bottom">
   <label class="vol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Громкость</span><input type="range" id="vol3" min="0" max="1" step="0.05"></label>
@@ -207,7 +260,20 @@ body.beach #timer{text-shadow:0 2px 3px rgba(120,60,30,.45),0 0 18px rgba(120,60
   <div class="chips" id="durs"></div>
   <div class="row"><label for="vol1">Громкость</label><input type="range" id="vol1" min="0" max="1" step="0.05"></div>
   <div class="row"><label for="msg1">Тёплые сообщения</label><input type="checkbox" id="msg1"></div>
+  <div class="row"><label for="sleep1">Режим для сна<small>Без сообщений, грома и колокольчика. Экран почти тёмный, а в конце звук медленно затихает.</small></label><input type="checkbox" id="sleep1"></div>
   <button class="big" id="btnStart">Начать</button>
+ </div>
+</div>
+
+<div class="sheet" id="sBreath" role="dialog" aria-modal="true" aria-labelledby="hBreath">
+ <div class="panel">
+  <button class="close" data-close aria-label="Закрыть">×</button>
+  <h2 id="hBreath">Дыхательная практика</h2>
+  <p>Следи за кругом: он растёт на вдохе и сжимается на выдохе. Тихий звук подскажет, когда менять. Дыши носом и без усилия.</p>
+  <div class="cards" id="techs"></div>
+  <div class="chips" id="bdurs" style="margin-top:16px"></div>
+  <div class="row"><label for="vol4">Громкость</label><input type="range" id="vol4" min="0" max="1" step="0.05"></div>
+  <button class="big" id="btnBStart">Начать</button>
  </div>
 </div>
 
@@ -280,7 +346,7 @@ body.beach #timer{text-shadow:0 2px 3px rgba(120,60,30,.45),0 0 18px rgba(120,60
 @keyframes tg{0%,58%,74%,100%{transform:scaleY(0)}64%,68%{transform:scaleY(1)}}
 .drop{animation:dp 3.2s ease-in infinite}
 @keyframes dp{0%{transform:translateY(-90px);opacity:0}12%{opacity:1}64%{transform:translateY(0);opacity:1}67%,100%{transform:translateY(0);opacity:0}}
-[data-s=tea] .tea,[data-s=catch] .catch,[data-s=nap] .nap,[data-s=sleep] .sleep,[data-s=stretch] .stretch,[data-s=blanket] .blanket,[data-s=munch] .munch,[data-s=castle] .castle,[data-s=sun] .sun,[data-s=dance] .dance,[data-s=pearl] .pearl,[data-s=hum] .hum{opacity:1}
+[data-s=tea] .tea,[data-s=catch] .catch,[data-s=nap] .nap,[data-s=sleep] .sleep,[data-s=stretch] .stretch,[data-s=blanket] .blanket,[data-s=munch] .munch,[data-s=castle] .castle,[data-s=sun] .sun,[data-s=dance] .dance,[data-s=pearl] .pearl,[data-s=hum] .hum,[data-s=cocoa] .cocoa,[data-s=gaze] .gaze,[data-s=graze] .graze,[data-s=watch] .watch{opacity:1}
 [data-s=nap] .eo,[data-s=sleep] .eo,[data-s=blanket] .eo,[data-s=sun] .eo{display:none}
 [data-s=nap] .ec,[data-s=sleep] .ec,[data-s=blanket] .ec{display:inline}
 [data-s=catch] .mouth{display:none}
@@ -322,6 +388,17 @@ body.beach #timer{text-shadow:0 2px 3px rgba(120,60,30,.45),0 0 18px rgba(120,60
 [data-s=hum] .lid{animation:hm 1.1s ease-in-out infinite}
 @keyframes hm{50%{transform:translateY(-3px)}}
 .ant{transform-box:fill-box;transform-origin:50% 100%}
+.nose{transform-box:fill-box;transform-origin:0 50%}
+[data-s=sniff] .nose{animation:sn .7s ease-in-out infinite}
+@keyframes sn{50%{transform:translate(2px,-1px) rotate(-3deg)}}
+.ghead{transform-box:fill-box;transform-origin:100% 100%}
+[data-s=graze] .ghead{animation:gz 5s ease-in-out infinite}
+@keyframes gz{0%,100%{transform:none}30%,75%{transform:rotate(-48deg)}}
+.scarf{transform-box:fill-box;transform-origin:0 30%;animation:flap 1.3s ease-in-out infinite}
+@keyframes flap{50%{transform:rotate(14deg) scaleX(.9)}}
+.tip{transform-box:fill-box;transform-origin:center}
+[data-s=tail] .tip{animation:tp 1.8s ease-in-out infinite}
+@keyframes tp{50%{transform:translate(-3px,-7px)}}
 .ant-d{transform-origin:50% 0}
 .f-hop .fx{animation:hop .8s ease-out}
 @keyframes hop{30%{transform:translateY(-12px) scale(.96,1.05)}55%{transform:translateY(0) scale(1.05,.95)}70%{transform:translateY(-3px)}100%{transform:none}}
@@ -343,8 +420,11 @@ body.beach #timer{text-shadow:0 2px 3px rgba(120,60,30,.45),0 0 18px rgba(120,60
 /* ---------- миры и существа ---------- */
 const WORLDS={
  jungle:{name:'Джунгли',where:'в твоих джунглях',thanks:'Джунгли благодарят тебя.',hint:'Помедитируй немного — и в джунглях кто-нибудь поселится',setup:'Устройся поудобнее и слушай тропический дождь. Можно закрыть глаза — таймер мягко позовёт в конце.',sound:'rain',theme:'#2f5d55',card:'#2f5d55',rain:[55,110]},
- beach:{name:'Пляж',where:'на твоём пляже',thanks:'Море благодарит тебя.',hint:'Помедитируй немного — и на пляже кто-нибудь появится',setup:'Устройся поудобнее и слушай, как набегают волны. Можно закрыть глаза — таймер мягко позовёт в конце.',sound:'waves',theme:'#eeb08f',card:'#f1d9a7',rain:[0,0]}
+ beach:{name:'Пляж',where:'на твоём пляже',thanks:'Море благодарит тебя.',hint:'Помедитируй немного — и на пляже кто-нибудь появится',setup:'Устройся поудобнее и слушай, как набегают волны. Можно закрыть глаза — таймер мягко позовёт в конце.',sound:'waves',theme:'#eeb08f',card:'#f1d9a7',rain:[0,0]},
+ mount:{name:'Горы',where:'в твоих горах',thanks:'Горы благодарят тебя.',hint:'Помедитируй немного — и в горах кто-нибудь поселится',setup:'Устройся поудобнее и слушай, как ветер гуляет между вершин, а внизу журчит ручей. Можно закрыть глаза — таймер мягко позовёт в конце.',sound:'wind',theme:'#3a4470',card:'#4d5888',rain:[0,0]}
 };
+const SOUND_RU={rain:'Тропический дождь',waves:'Шум волн',wind:'Ветер и ручей'};
+const LISTEN={rain:'слушай дождь',waves:'слушай волны',wind:'слушай ветер'};
 const CR=[
  {id:'frog',w:'jungle',name:'Лягушка Кувшинка',v:'поселилась',min:1,layer:'pond',pos:[200,644],box:'-66 -104 132 112',cs:'tea',
   desc:'Любит тёплый чай под шум дождя и ловит капли языком.',states:['tea','catch','nap'],fid:['hop','look','tilt']},
@@ -357,22 +437,36 @@ const CR=[
  {id:'star',w:'beach',name:'Морская звезда Искорка',v:'поселилась',min:30,layer:'sand',pos:[262,540],box:'-52 -82 104 88',cs:'sun',
   desc:'Загорает в тёмных очках и пританцовывает под шум волн.',states:['sun','dance','nap'],fid:['tilt','look','hop']},
  {id:'shell',w:'beach',name:'Ракушка Жемчужка',v:'поселилась',min:90,layer:'sand',pos:[300,650],box:'-48 -80 96 88',cs:'pearl',
-  desc:'Застенчивая. Иногда приоткрывается и показывает свою жемчужину.',states:['pearl','hum','nap'],fid:['look','hop']}
+  desc:'Застенчивая. Иногда приоткрывается и показывает свою жемчужину.',states:['pearl','hum','nap'],fid:['look','hop']},
+ {id:'hedge',w:'mount',name:'Ёжик Шишка',v:'поселился',min:1,layer:'peak',pos:[138,676],box:'-58 -74 126 80',cs:'cocoa',
+  desc:'Греется у костра с кружкой какао и смешно шмыгает носом.',states:['cocoa','sniff','nap'],fid:['hop','look','tilt']},
+ {id:'goat',w:'mount',name:'Козлик Облачко',v:'поселился',min:30,layer:'peak',pos:[300,552],box:'-62 -110 106 114',cs:'gaze',
+  desc:'Ловко скачет по скалам и любит смотреть, как ветер гонит облака.',states:['gaze','graze','nap'],fid:['hop','look','tilt']},
+ {id:'leo',w:'mount',name:'Снежный барс Пломбир',v:'поселился',min:90,layer:'peak',pos:[252,708],box:'-50 -68 104 78',cs:'sleep',
+  desc:'Спит, свернувшись пушистым клубком. Иногда открывает глаза и смотрит на звёзды.',states:['sleep','tail','watch'],fid:['look','tilt']}
 ];
 const MSGS=['Что вкусного ты сегодня ел?','Отлично стараешься!','Сделай вдох поглубже… и медленный выдох','Плечи можно опустить пониже','Ты молодец, что нашёл это время для себя','Что сегодня было самым приятным?','Здесь некуда спешить','Позволь мыслям проплывать, как облакам','Ты делаешь достаточно','Как там твоя спина? Можно сесть удобнее','Вспомни чей-то добрый поступок','Улыбнись чуть-чуть — просто так','Чему ты сегодня порадовался?','Каждый выдох немного легче','Отпусти челюсть, расслабь лоб','Ты в безопасности, здесь тихо','Какой запах ты любишь больше всего?','Можно ничего не делать — это тоже правильно','Ты уже прошёл долгий путь','Заметь, где в теле сейчас тепло','Спасибо, что заботишься о себе','Ты справляешься лучше, чем думаешь','Кого бы ты хотел обнять?','Ещё немного тишины','Сегодня был непростой день? Здесь можно выдохнуть','Что-то хорошее обязательно случится','Всё, что нужно сейчас, — просто быть'];
 const WMSGS={
  jungle:['Послушай, как капли стучат по листьям','Кто-то в джунглях тоже сейчас отдыхает','Дождь смывает лишнее','Кувшинка шлёт тебе привет','Тёплый чай был бы кстати, правда?','Пусть дождь звучит, а мысли отдыхают','Подыши вместе с дождём'],
- beach:['Послушай, как волны приходят и уходят','Вдох — волна набегает. Выдох — отступает','Песок тёплый, можно никуда не спешить','Бублик передаёт тебе привет','Представь солнце на коже','Пусть тревоги уносит отливом','Солёный ветер и тишина','Даже море иногда отдыхает в штиль']
+ beach:['Послушай, как волны приходят и уходят','Вдох — волна набегает. Выдох — отступает','Песок тёплый, можно никуда не спешить','Бублик передаёт тебе привет','Представь солнце на коже','Пусть тревоги уносит отливом','Солёный ветер и тишина','Даже море иногда отдыхает в штиль'],
+ mount:['Послушай, как ветер гуляет между вершин','Вдох — свежий горный воздух. Выдох — всё лишнее','Ручей никуда не торопится','Шишка шлёт тебе привет','Горы стоят спокойно, и ты тоже можешь','Пусть мысли улетают вместе с ветром','Здесь высоко и тихо']
 };
-const DURS=[3,5,10,15,20];
+const DURS=[3,5,10,15,20],SLEEP_DURS=[10,15,20,30,45,60],BDURS=[2,3,5,10];
+const BREATH=[
+ {id:'calm',name:'Спокойное дыхание',pat:[4,0,6,0],desc:'Вдох на 4, выдох на 6. Длинный выдох мягко успокаивает.'},
+ {id:'even',name:'Ровное дыхание',pat:[5,0,5,0],desc:'Вдох и выдох по 5 секунд, около шести вдохов в минуту. Выравнивает пульс.'},
+ {id:'box',name:'Квадрат',pat:[4,4,4,4],desc:'Вдох, задержка, выдох, пауза — по 4 секунды. Помогает собраться при волнении.'},
+ {id:'478',name:'Дыхание 4-7-8',pat:[4,7,8,0],desc:'Вдох на 4, задержка на 7, выдох на 8. Хорошо перед сном. Если тяжело задерживать дыхание, выбери другое.'}
+];
+const PHASE=['Вдох','Задержи дыхание','Выдох','Пауза'];
 const KEY='jungle.v1';
 const $=i=>document.getElementById(i);
 
 /* ---------- сохранение (с переносом старого прогресса) ---------- */
-let S={world:'jungle',w:{jungle:{sec:0,unl:[]},beach:{sec:0,unl:[]}},sessions:0,dur:10,vol:.7,msgs:true};
+let S={world:'jungle',w:{jungle:{sec:0,unl:[]},beach:{sec:0,unl:[]},mount:{sec:0,unl:[]}},sessions:0,dur:10,vol:.7,msgs:true,sleep:false,breath:'calm',bdur:3};
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');
  if(d){if(!d.w&&d.totalSec!=null){d.w={jungle:{sec:d.totalSec,unl:d.unlocked||[]}};delete d.totalSec;delete d.unlocked}
-  S=Object.assign(S,d);S.w=Object.assign({jungle:{sec:0,unl:[]},beach:{sec:0,unl:[]}},d.w||{});if(!WORLDS[S.world])S.world='jungle'}}catch(e){}
+  S=Object.assign(S,d);S.w=Object.assign({jungle:{sec:0,unl:[]},beach:{sec:0,unl:[]},mount:{sec:0,unl:[]}},d.w||{});if(!WORLDS[S.world])S.world='jungle'}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const W=()=>S.w[S.world];
 S.test=false;
@@ -389,6 +483,7 @@ const SPARK=(pts)=>`<g fill="#fff8d6">${pts.map(([x,y])=>`<path class="twk" d="M
 const blush=(a,b,y,r)=>`<circle cx="${a}" cy="${y}" r="${r}" fill="#f2a6a0" opacity=".8"/><circle cx="${b}" cy="${y}" r="${r}" fill="#f2a6a0" opacity=".8"/>`;
 const eye=(x,y,r,pr)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><g class="pup"><circle cx="${x+.6}" cy="${y+.6}" r="${pr}" fill="#2d2a26"/><circle cx="${x+pr*.5}" cy="${y-pr*.4}" r="${pr*.35}" fill="#fff"/></g>`;
 function star(R,r,cy){let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,k=i%2?r:R;d+=(i?'L':'M')+(Math.cos(a)*k).toFixed(1)+' '+(cy+Math.sin(a)*k).toFixed(1)}return d+'Z'}
+function spikes(cx,cy,rx,ry,a0,a1,n){let d=`M${cx} ${cy}`;for(let i=0;i<=n;i++){const a=(a0+(a1-a0)*i/n)*Math.PI/180,k=i%2?1:1.24;d+=`L${(cx+Math.cos(a)*rx*k).toFixed(1)} ${(cy+Math.sin(a)*ry*k).toFixed(1)}`}return d+'Z'}
 const ART={
 frog:()=>`<g class="breathe">
 <ellipse cx="-40" cy="-4" rx="17" ry="7" fill="#7cc178"/><ellipse cx="40" cy="-4" rx="17" ry="7" fill="#7cc178"/>
@@ -461,6 +556,61 @@ shell:()=>`<g class="breathe">
 <path d="M-5 -23q5 4 10 0" fill="none" stroke="#2d2a26" stroke-width="2" stroke-linecap="round"/>${blush(-22,22,-25,3.5)}</g>
 <g class="p hum">${NOTE(30,-58,'#8a6a5a')}</g>
 <g class="p nap">${Z(26,-66,'#8a6a5a')}</g>
+</g>`,
+hedge:()=>`<g class="breathe">
+<ellipse cx="-24" cy="-3" rx="9" ry="5" fill="#6b4a36"/><ellipse cx="12" cy="-3" rx="9" ry="5" fill="#6b4a36"/>
+<path d="${spikes(-8,-28,40,28,140,352,26)}" fill="#7a5a44" stroke="#7a5a44" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="-8" cy="-26" rx="38" ry="24" fill="#9a7355"/>
+<path d="M-32 -38l6 -6M-16 -44l5 -7M-2 -40l5 -6M-26 -24l6 -6M-12 -28l5 -6" stroke="#b48a68" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="8" cy="-42" r="6" fill="#d9b994"/><circle cx="8" cy="-42" r="3" fill="#f2a6a0"/>
+<g class="nose"><path d="M6 -40Q30 -40 46 -22Q30 -8 6 -10Z" fill="#ecd3b0"/><circle cx="46" cy="-22" r="4.5" fill="#3b2b25"/></g>
+<g class="eo">${eye(22,-28,4.6,2.8)}</g>
+<path class="ec" d="M18 -28q4 3 8 0" fill="none" stroke="#2d2a26" stroke-width="2" stroke-linecap="round"/>
+<path d="M30 -14q4 2 7 -1" fill="none" stroke="#2d2a26" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="22" cy="-17" r="3.5" fill="#f2a6a0" opacity=".8"/>
+<g class="p cocoa"><path class="steam" d="M52 -18q-3 -5 0 -10" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/><path class="steam" d="M58 -19q3 -5 0 -10" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/><rect x="48" y="-14" width="15" height="13" rx="3.5" fill="#e07a6a"/><rect x="48" y="-14" width="15" height="4" rx="2" fill="#7a4a3a"/><path d="M63 -10q6 3 0 7" stroke="#e07a6a" stroke-width="3" fill="none"/></g>
+<g class="p nap">${Z(12,-62)}</g>
+</g>`,
+goat:()=>`<g class="breathe">
+<g fill="#d9d1c5"><rect x="-26" y="-30" width="7" height="28" rx="3"/><rect x="-14" y="-30" width="7" height="28" rx="3"/><rect x="12" y="-30" width="7" height="28" rx="3"/><rect x="24" y="-30" width="7" height="28" rx="3"/></g>
+<g fill="#5a4a42"><rect x="-26" y="-5" width="7" height="5" rx="1.5"/><rect x="-14" y="-5" width="7" height="5" rx="1.5"/><rect x="12" y="-5" width="7" height="5" rx="1.5"/><rect x="24" y="-5" width="7" height="5" rx="1.5"/></g>
+<path d="M32 -50l10 -9l-1 11z" fill="#f3eee6"/>
+<ellipse cx="4" cy="-40" rx="34" ry="19" fill="#f3eee6"/><ellipse cx="10" cy="-30" rx="22" ry="7" fill="#e8e1d6"/>
+<g class="p graze"><path d="M-54 0v-10" stroke="#5f9e57" stroke-width="2"/><circle cx="-54" cy="-12" r="4.5" fill="#f7cdd8"/><circle cx="-54" cy="-12" r="1.8" fill="#f6e7a0"/></g>
+<g class="ghead">
+<path d="M-14 -50Q-22 -60 -26 -72L-14 -78Q-6 -62 2 -54Z" fill="#f3eee6"/>
+<path d="M-36 -80Q-42 -98 -26 -100" fill="none" stroke="#c9ad8a" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M-28 -80Q-28 -98 -12 -98Q-2 -96 -4 -86" fill="none" stroke="#b59a7a" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="-16" cy="-74" rx="10" ry="4" fill="#e8dccb" transform="rotate(25 -16 -74)"/>
+<ellipse cx="-30" cy="-72" rx="13" ry="12" fill="#f8f4ee"/>
+<ellipse cx="-40" cy="-64" rx="9" ry="7" fill="#efe6da"/><circle cx="-45" cy="-66" r="1.5" fill="#6b5a50"/>
+<path d="M-40 -58L-36 -46L-33 -58Z" fill="#e8dccb"/>
+<g class="eo">${eye(-32,-75,4.2,2.5)}</g>
+<path class="ec" d="M-36 -75q4 3 8 0" fill="none" stroke="#2d2a26" stroke-width="2" stroke-linecap="round"/>
+<path d="M-42 -60q3 2 6 0" fill="none" stroke="#2d2a26" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="-24" cy="-65" r="3" fill="#f2a6a0" opacity=".8"/>
+</g>
+<g class="p gaze"><path d="M-16 -56q9 7 20 2l-1 6q-10 4 -20 -2z" fill="#e07a6a"/><path class="scarf" d="M2 -52l16 3l-4 9l-14 -6z" fill="#e07a6a"/></g>
+<g class="p nap">${Z(-16,-104)}</g>
+</g>`,
+leo:()=>`<g class="breathe">
+<ellipse cx="6" cy="-26" rx="44" ry="25" fill="#e9e5dc"/>
+<g fill="none" stroke="#8d8780" stroke-width="2"><circle cx="16" cy="-38" r="4"/><circle cx="32" cy="-26" r="3.5"/><circle cx="2" cy="-44" r="3"/><circle cx="22" cy="-14" r="3"/><circle cx="6" cy="-20" r="3.5"/><circle cx="40" cy="-40" r="2.5"/></g>
+<path d="M46 -14Q48 2 12 2Q-18 2 -34 -4" fill="none" stroke="#e9e5dc" stroke-width="13" stroke-linecap="round"/>
+<path d="M46 -14Q48 2 12 2Q-18 2 -30 -2" fill="none" stroke="#9d978f" stroke-width="13" stroke-dasharray="3 11"/>
+<g class="tip"><circle cx="-36" cy="-5" r="7" fill="#7a756e"/></g>
+<circle cx="-30" cy="-44" r="7" fill="#e9e5dc"/><circle cx="-30" cy="-44" r="3.5" fill="#f2b8c6"/>
+<circle cx="-8" cy="-46" r="7" fill="#e9e5dc"/><circle cx="-8" cy="-46" r="3.5" fill="#f2b8c6"/>
+<ellipse cx="-19" cy="-30" rx="20" ry="17" fill="#f4f1ea"/>
+<g fill="#8d8780"><circle cx="-27" cy="-40" r="1.6"/><circle cx="-11" cy="-41" r="1.6"/><circle cx="-19" cy="-44" r="1.6"/></g>
+<ellipse cx="-19" cy="-21" rx="9" ry="6" fill="#fff"/>
+<path d="M-22 -26h6l-3 3z" fill="#e79aa8"/>
+<path d="M-22 -20q3 2 3 0q0 2 3 0" fill="none" stroke="#2d2a26" stroke-width="1.4" stroke-linecap="round"/>
+<g class="eo">${eye(-26,-31,4,2.4)}${eye(-12,-31,4,2.4)}</g>
+<g class="ec" fill="none" stroke="#2d2a26" stroke-width="1.8" stroke-linecap="round"><path d="M-30 -31q4 3 8 0"/><path d="M-16 -31q4 3 8 0"/></g>
+${blush(-32,-6,-23,3)}
+<g class="p sleep">${Z(-4,-60)}</g>
+<g class="p watch">${SPARK([[26,-58],[44,-48]])}</g>
 </g>`};
 const boxOf=c=>c.box.split(' ').map(Number);
 function creatureSvg(c,st,cls=''){const [x,y,w,h]=boxOf(c);return`<g transform="translate(${c.pos[0]} ${c.pos[1]})"><g class="cr ${cls}" data-id="${c.id}" data-s="${st}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"/><g class="fx">${ART[c.id]()}</g></g></g>`}
@@ -480,7 +630,7 @@ function live(el,c){
  timers[c.id]=setTimeout(function st(){const o=c.states.filter(s=>s!==el.dataset.s);el.dataset.s=pick(o);timers[c.id]=setTimeout(st,14000+Math.random()*18000)},14000+Math.random()*18000);
  timers[c.id+'f']=setTimeout(function fd(){if(!el.isConnected)return;if(!['nap','sleep','blanket'].includes(el.dataset.s)||Math.random()<.3)fidget(el,pick(c.fid));timers[c.id+'f']=setTimeout(fd,4500+Math.random()*7000)},2000+Math.random()*5000);
 }
-const STATE_RU={tea:'пьёт чай',catch:'ловит капли',nap:'спит',crawl:'ползёт',munch:'жуёт листик',sleep:'спит',stretch:'потягивается',blanket:'под листиком',castle:'строит замок',walk:'гуляет',sun:'загорает',dance:'танцует',pearl:'показывает жемчужину',hum:'напевает'};
+const STATE_RU={tea:'пьёт чай',catch:'ловит капли',nap:'спит',crawl:'ползёт',munch:'жуёт листик',sleep:'спит',stretch:'потягивается',blanket:'под листиком',castle:'строит замок',walk:'гуляет',sun:'загорает',dance:'танцует',pearl:'показывает жемчужину',hum:'напевает',cocoa:'пьёт какао',sniff:'принюхивается',gaze:'смотрит вдаль',graze:'щиплет травку',tail:'машет хвостом',watch:'смотрит на звёзды'};
 let toastT;function showToast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>e.style.opacity=0,1600)}
 function pet(el){
  const c=CR.find(x=>x.id===el.dataset.id);if(!c)return;
@@ -494,7 +644,7 @@ function pet(el){
 document.querySelectorAll('.scene').forEach(s=>s.addEventListener('click',e=>{const el=e.target.closest('.cr');if(el)pet(el)}));
 
 function renderWorld(fresh=[]){
- clearAll();$('top').innerHTML=$('pond').innerHTML=$('sand').innerHTML='';
+ clearAll();$('top').innerHTML=$('pond').innerHTML=$('sand').innerHTML=$('peak').innerHTML='';
  for(const c of CR){
   if(!isUnl(c.w,c.id))continue;
   const st=pick(c.states);
@@ -508,7 +658,7 @@ function renderWorld(fresh=[]){
 function applyWorld(){
  const wd=WORLDS[S.world];
  document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on',s.id==='sc-'+S.world));
- document.body.classList.toggle('beach',S.world==='beach');
+ document.body.classList.toggle('beach',S.world==='beach');document.body.classList.toggle('mount',S.world==='mount');
  $('app').style.background=wd.theme;
  document.querySelector('meta[name=theme-color]').content=wd.theme;
  rainN=wd.rain[ses.run?1:0];rainN?startRain():(stopRain(),cx.clearRect(0,0,cv.width,cv.height));
@@ -563,35 +713,68 @@ function audioStart(kind){
  const c=A.ctx;c.resume();
  A.master=c.createGain();A.master.gain.value=0;A.master.connect(c.destination);
  A.master.gain.setTargetAtTime(S.vol*.9,c.currentTime,1.2);
- A.src=[];
- if(kind==='waves')waves();else rainSound();
+ A.src=[];A.soft=!!ses.sleep;
+ if(kind==='waves')waves();else if(kind==='wind')wind();else rainSound();
 }
 function rainSound(){
  const c=A.ctx;
- loop(A.pink,'lowpass',1600,.7);loop(A.pink,'highpass',4000,.16,4);
- A.dropT=setInterval(()=>{if(c.state!=='running')return;const n=Math.random()*3|0;for(let i=0;i<n;i++)drop(c.currentTime+Math.random()*.08)},80);
- thunder(25000+Math.random()*40000);
+ const soft=A.soft;
+ loop(A.pink,'lowpass',soft?1100:1600,.7);loop(A.pink,'highpass',4000,soft?.05:.16,4);
+ A.dropT=setInterval(()=>{if(c.state!=='running')return;const n=Math.random()*(soft?2:3)|0;for(let i=0;i<n;i++)drop(c.currentTime+Math.random()*.08)},soft?140:80);
+ if(!soft)thunder(25000+Math.random()*40000);
 }
 function waves(){
  const c=A.ctx;
- loop(A.brown,'lowpass',260,.35);
- const sw=loop(A.pink,'lowpass',500,.12),foam=loop(A.pink,'highpass',2500,.0,3);
- sw.f.Q.value=.4;
+ loop(A.brown,'lowpass',260,.4);
+ const sw=loop(A.pink,'lowpass',500,.12),foam=loop(A.pink,'bandpass',1800,.0,3);
+ sw.f.Q.value=.4;foam.f.Q.value=.7;
  const wave=()=>{
   if(!A.master)return;
-  const t=c.currentTime,d=7+Math.random()*5,rise=d*(.4+Math.random()*.15),pk=.55+Math.random()*.4;
+  const t=c.currentTime,d=7+Math.random()*5,rise=d*(.4+Math.random()*.15),pk=A.soft?.3+Math.random()*.15:.4+Math.random()*.25;
   const ramp=(p,v0,arr)=>{p.cancelScheduledValues(t);p.setValueAtTime(v0,t);arr.forEach(([v,dt,exp])=>exp?p.exponentialRampToValueAtTime(v,t+dt):p.linearRampToValueAtTime(v,t+dt))};
   ramp(sw.g.gain,sw.g.gain.value,[[pk,rise],[.1,d]]);
-  ramp(sw.f.frequency,Math.max(300,sw.f.frequency.value),[[1600+Math.random()*1400,rise,1],[420,d,1]]);
-  ramp(foam.g.gain,foam.g.gain.value,[[.0,rise*.8],[.1+Math.random()*.08,rise+.8],[.0,d]]);
+  ramp(sw.f.frequency,Math.max(300,sw.f.frequency.value),[[A.soft?600+Math.random()*250:900+Math.random()*600,rise,1],[380,d,1]]);
+  ramp(foam.g.gain,foam.g.gain.value,[[.0,rise*.8],[A.soft?.005:.03+Math.random()*.03,rise+1.5],[.0,d]]);
   A.waveT=setTimeout(wave,d*1000);
  };
  wave();
 }
+function wind(){
+ const c=A.ctx,soft=A.soft;
+ loop(A.brown,'lowpass',380,.32);
+ const gust=loop(A.pink,'bandpass',450,.05,2),whis=loop(A.pink,'bandpass',800,0,5),brook=loop(A.pink,'bandpass',2000,.03,1);
+ loop(A.pink,'lowpass',650,soft?.05:.07,6);
+ gust.f.Q.value=.7;whis.f.Q.value=soft?5:10;brook.f.Q.value=.9;
+ const gw=()=>{
+  if(!A.master)return;
+  const t=c.currentTime,d=6+Math.random()*9,up=d*(.35+Math.random()*.2),pk=(soft?.2:.3)+Math.random()*.3;
+  const ramp=(p,arr)=>{p.cancelScheduledValues(t);p.setValueAtTime(p.value,t);arr.forEach(([v,dt,exp])=>exp?p.exponentialRampToValueAtTime(v,t+dt):p.linearRampToValueAtTime(v,t+dt))};
+  ramp(gust.g.gain,[[pk,up],[.05,d]]);
+  ramp(gust.f.frequency,[[380+Math.random()*(soft?200:450),up,1],[300,d,1]]);
+  ramp(whis.g.gain,[[(soft?.012:.03)*Math.random(),up],[.002,d]]);
+  ramp(whis.f.frequency,[[650+Math.random()*(soft?250:600),up,1],[600,d,1]]);
+  A.windT=setTimeout(gw,d*1000);
+ };
+ gw();
+ A.dropT=setInterval(()=>{if(c.state!=='running')return;const t=c.currentTime;brook.g.gain.setTargetAtTime((soft?.012:.02)+Math.random()*(soft?.015:.03),t,.07);brook.f.frequency.setTargetAtTime(1500+Math.random()*1300,t,.1)},130);
+ if(!soft)bowl(20000+Math.random()*25000);
+}
+function bowl(ms){
+ clearTimeout(A.thT);A.thT=setTimeout(()=>{
+  const c=A.ctx;if(!A.master||c.state!=='running'){bowl(30000);return}
+  const t=c.currentTime,base=196+Math.random()*40;
+  [[1,.05],[2.76,.02],[5.4,.008]].forEach(([r,v])=>[0,1.2].forEach(dt=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=base*r+dt;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.25);g.gain.exponentialRampToValueAtTime(.0001,t+14);o.connect(g).connect(A.master);o.start(t);o.stop(t+14.2)}));
+  bowl(60000+Math.random()*60000)},ms);
+}
+function cue(up){
+ if(!A.ctx||!A.master||ses.paused)return;const c=A.ctx,t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+ o.type='sine';o.frequency.value=up?330:247;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.2);g.gain.exponentialRampToValueAtTime(.0001,t+1.8);
+ o.connect(g).connect(A.master);o.start(t);o.stop(t+2);
+}
 function drop(t){
  const c=A.ctx,s=c.createBufferSource();s.buffer=A.click;
- const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=1200+Math.random()*4200;f.Q.value=3+Math.random()*7;
- const g=c.createGain(),pk=.04+Math.random()*.16;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(pk,t+.004);g.gain.exponentialRampToValueAtTime(.0005,t+.04+Math.random()*.08);
+ const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=A.soft?900+Math.random()*1800:1200+Math.random()*4200;f.Q.value=3+Math.random()*7;
+ const g=c.createGain(),pk=A.soft?.015+Math.random()*.05:.04+Math.random()*.16;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(pk,t+.004);g.gain.exponentialRampToValueAtTime(.0005,t+.04+Math.random()*.08);
  let out=g;if(c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=Math.random()*1.6-.8;g.connect(p);out=p}
  s.connect(f).connect(g);out.connect(A.master);s.start(t);s.stop(t+.13);
 }
@@ -605,7 +788,7 @@ function thunder(ms){
 }
 function audioStop(fade=2.5){
  if(!A.master)return;const m=A.master,src=A.src,c=A.ctx;
- clearInterval(A.dropT);clearTimeout(A.thT);clearTimeout(A.waveT);
+ clearInterval(A.dropT);clearTimeout(A.thT);clearTimeout(A.waveT);clearTimeout(A.windT);
  m.gain.cancelScheduledValues(c.currentTime);m.gain.setTargetAtTime(0,c.currentTime,fade/4);
  setTimeout(()=>{src.forEach(s=>{try{s.stop()}catch(e){}});m.disconnect()},fade*1000+200);
  A.master=null;
@@ -614,7 +797,7 @@ function chime(){
  if(!A.ctx)return;const c=A.ctx,t=c.currentTime;
  [[528,.14],[792,.07],[1056,.035]].forEach(([f,v],i)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.02);g.gain.linearRampToValueAtTime(v*Math.max(.3,S.vol),t+.02+i*.02);g.gain.exponentialRampToValueAtTime(.0001,t+5);o.connect(g).connect(c.destination);o.start(t);o.stop(t+5.2)});
 }
-function setVol(v){S.vol=+v;save();if(A.master)A.master.gain.setTargetAtTime(S.vol*.9,A.ctx.currentTime,.15);$('vol1').value=$('vol2').value=$('vol3').value=S.vol}
+function setVol(v){S.vol=+v;save();if(A.master)A.master.gain.setTargetAtTime(S.vol*.9,A.ctx.currentTime,.15);$('vol1').value=$('vol2').value=$('vol3').value=$('vol4').value=S.vol}
 
 /* ---------- сессия ---------- */
 const ses={run:false,paused:false};
@@ -626,19 +809,32 @@ let deck=[];
 function nextMsg(){if(!deck.length)deck=MSGS.concat(WMSGS[S.world]).sort(()=>Math.random()-.5);return deck.pop()}
 function showMsg(t){const m=$('msg');m.textContent=t;m.classList.add('show');clearTimeout(ses.hideT);ses.hideT=setTimeout(()=>m.classList.remove('show'),9000)}
 function planMsg(ms){clearTimeout(ses.msgT);ses.msgT=setTimeout(()=>{if(ses.run&&!ses.paused&&S.msgs)showMsg(nextMsg());planMsg(55000+Math.random()*55000)},ms)}
-function start(){
+function start(mode){
  closeSheets(true);
- ses.world=S.world;ses.total=S.dur*60000;ses.left=ses.total;ses.end=Date.now()+ses.total;ses.run=true;ses.paused=false;deck=[];
+ ses.breath=mode==='breath'?BREATH.find(b=>b.id===S.breath)||BREATH[0]:null;ses.sleep=!ses.breath&&S.sleep;ses.bphase=-1;
+ document.body.classList.toggle('sleep',ses.sleep);$('breath').hidden=!ses.breath;
+ ses.world=S.world;ses.total=(ses.breath?S.bdur:S.dur)*60000;ses.left=ses.total;ses.end=Date.now()+ses.total;ses.run=true;ses.paused=false;deck=[];
  document.body.classList.add('in-session');$('world').classList.add('off');$('session').classList.remove('off');
  $('btnPause').textContent='Пауза';$('timer').textContent=fmt(ses.total);$('sesBar').style.width='0%';$('vol3').value=S.vol;
  rainN=WORLDS[S.world].rain[1];startRain();audioStart(WORLDS[S.world].sound);lock();
- setTimeout(()=>{if(ses.run)showMsg(S.world==='beach'?'Устраивайся поудобнее и слушай волны':'Устраивайся поудобнее и слушай дождь')},1500);
- planMsg(45000+Math.random()*20000);
+ if(ses.breath)requestAnimationFrame(bloop);
+ else if(!ses.sleep){setTimeout(()=>{if(ses.run)showMsg('Устраивайся поудобнее и '+LISTEN[WORLDS[S.world].sound])},1500);planMsg(45000+Math.random()*20000)}
  ses.tick=setInterval(tick,250);wake();
 }
 let idleT;function wake(){$('session').classList.remove('idle');clearTimeout(idleT);if(ses.run&&!ses.paused)idleT=setTimeout(()=>$('session').classList.add('idle'),5000)}
 $('app').addEventListener('pointerdown',()=>{if(ses.run)wake()},true);
 ['vol3'].forEach(i=>$(i).addEventListener('input',wake));
+const ease=x=>(1-Math.cos(Math.PI*x))/2;
+function bloop(){
+ if(!ses.run||!ses.breath)return;
+ const el=(ses.total-(ses.paused?ses.left:Math.max(0,ses.end-Date.now())))/1000,p=ses.breath.pat,cyc=p.reduce((a,b)=>a+b,0);
+ let t=el%cyc,i=0;while(i<3&&t>=p[i]){t-=p[i];i++}
+ const k=p[i]?Math.min(1,t/p[i]):0,sc=i===0?.5+.5*ease(k):i===1?1:i===2?1-.5*ease(k):.5;
+ $('ball').style.transform=`scale(${sc.toFixed(4)})`;
+ $('bLabel').textContent=PHASE[i];$('bCount').textContent=Math.max(1,Math.ceil(p[i]-t));
+ if(i!==ses.bphase){ses.bphase=i;if(i===0||i===2)cue(i===0)}
+ requestAnimationFrame(bloop);
+}
 function tick(){
  if(ses.paused)return;
  ses.left=Math.max(0,ses.end-Date.now());
@@ -657,16 +853,16 @@ function finish(full){
  const sec=Math.round((ses.total-ses.left)/1000);
  ses.run=false;clearInterval(ses.tick);clearTimeout(idleT);$('session').classList.remove('idle');clearTimeout(ses.msgT);clearTimeout(ses.hideT);
  if(A.ctx&&A.ctx.state==='suspended')A.ctx.resume();
- if(full)chime();audioStop(full?4:1.5);unlock();rainN=WORLDS[S.world].rain[0];
- $('msg').classList.remove('show');$('session').classList.add('off');document.body.classList.remove('in-session');
+ if(full&&!ses.sleep)chime();audioStop(full?(ses.sleep?30:4):1.5);unlock();rainN=WORLDS[S.world].rain[0];
+ $('msg').classList.remove('show');$('session').classList.add('off');document.body.classList.remove('in-session','sleep');$('breath').hidden=true;
  const fresh=[],w=ses.world;
  if(sec>=30){S.w[w].sec+=sec;S.sessions++;for(const c of inWorld(w))if(!S.w[w].unl.includes(c.id)&&mins(w)>=c.min){S.w[w].unl.push(c.id);fresh.push(c.id)}save()}
  ses.fresh=fresh;showDone(sec,full,fresh);
 }
 function showDone(sec,full,fresh){
  const m=Math.round(sec/60),wd=WORLDS[ses.world];
- $('hDone').textContent=sec<30?'Ничего страшного':full?'Отлично постарались!':'Хорошая передышка';
- $('doneText').textContent=sec<30?'Даже минутка тишины — это уже забота о себе. Возвращайся, когда будет время.':`Ты провёл в тишине ${m>0?m+' мин':'меньше минуты'}. ${wd.thanks}`;
+ $('hDone').textContent=sec<30?'Ничего страшного':ses.sleep&&full?'Сладких снов':full?'Отлично постарались!':'Хорошая передышка';
+ $('doneText').textContent=sec<30?'Даже минутка тишины — это уже забота о себе. Возвращайся, когда будет время.':`${ses.breath?'Ты дышал':'Ты провёл в тишине'} ${m>0?m+' мин':'меньше минуты'}. ${wd.thanks}`;
  $('doneNew').innerHTML=fresh.map(id=>{const c=CR.find(x=>x.id===id);return`<div class="newc">${miniSvg(c)}<p><b style="color:var(--ink)">${c.name}</b> ${c.v} ${wd.where}!<br>${c.desc}</p></div>`}).join('');
  $('stTotal').textContent=totalMins();$('stSes').textContent=S.sessions;
  const i=progInfo(ses.world);$('doneProg').innerHTML=i.t;$('doneBar').style.width=i.p+'%';
@@ -689,23 +885,35 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&opened)closeSheets()});
 
 function renderSetup(){
  $('setupText').textContent=WORLDS[S.world].setup;
- $('durs').innerHTML=(S.test?[1,...DURS]:DURS).map(d=>`<button class="chip" data-d="${d}" aria-pressed="${d===S.dur}">${d} мин</button>`).join('');
+ const list=S.sleep?SLEEP_DURS:DURS;if(!list.includes(S.dur))S.dur=S.sleep?30:10;
+ $('sleep1').checked=S.sleep;$('hSetup').textContent=S.sleep?'Режим для сна':'Сколько времени?';
+ $('durs').innerHTML=(S.test?[1,...list]:list).map(d=>`<button class="chip" data-d="${d}" aria-pressed="${d===S.dur}">${d} мин</button>`).join('');
  $('vol1').value=$('vol2').value=$('vol3').value=S.vol;$('msg1').checked=$('msg2').checked=S.msgs;if($('test1'))$('test1').checked=!!S.test;
 }
 $('durs').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;S.dur=+b.dataset.d;save();renderSetup()});
-['vol1','vol2','vol3'].forEach(i=>$(i).addEventListener('input',e=>setVol(e.target.value)));
+['vol1','vol2','vol3','vol4'].forEach(i=>$(i).addEventListener('input',e=>setVol(e.target.value)));
 $('test1')&&$('test1').addEventListener('change',e=>{S.test=e.target.checked;save();renderWorld()});
+$('sleep1').addEventListener('change',e=>{S.sleep=e.target.checked;save();renderSetup()});
+function renderBreath(){
+ $('vol4').value=S.vol;
+ $('techs').innerHTML=BREATH.map(b=>`<button class="tcard" data-b="${b.id}" aria-pressed="${b.id===S.breath}"><b>${b.name}</b><span>${b.desc}</span></button>`).join('');
+ $('bdurs').innerHTML=BDURS.map(d=>`<button class="chip" data-d="${d}" aria-pressed="${d===S.bdur}">${d} мин</button>`).join('');
+}
+$('techs').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;S.breath=b.dataset.b;save();renderBreath()});
+$('bdurs').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;S.bdur=+b.dataset.d;save();renderBreath()});
+$('btnBreath').addEventListener('click',()=>{renderBreath();openSheet('sBreath')});
+$('btnBStart').addEventListener('click',()=>start('breath'));
 ['msg1','msg2'].forEach(i=>$(i).addEventListener('change',e=>{S.msgs=e.target.checked;save();$('msg1').checked=$('msg2').checked=S.msgs}));
 function renderCards(){
  $('cards').innerHTML=Object.keys(WORLDS).map(w=>`<h3 class="grp">${WORLDS[w].name}</h3><div class="cards">`+inWorld(w).map(c=>{const on=isUnl(w,c.id);return`<div class="card ${on?'':'locked'}">${miniSvg(c)}<div><h3>${on?c.name:'Пока секрет'}</h3><p>${on?c.desc:`Придёт, когда наберётся ${c.min} мин тишины здесь (сейчас ${mins(w)})`}</p></div></div>`}).join('')+'</div>').join('');
 }
-const SWATCH={jungle:'linear-gradient(#2f5d55 0 55%,#2e6c78 55%)',beach:'linear-gradient(#f4c19d 0 40%,#5fa8b5 40% 65%,#f1d9a7 65%)'};
+const SWATCH={jungle:'linear-gradient(#2f5d55 0 55%,#2e6c78 55%)',beach:'linear-gradient(#f4c19d 0 40%,#5fa8b5 40% 65%,#f1d9a7 65%)',mount:'linear-gradient(#565c96 0 40%,#4d5888 40% 68%,#4b7a64 68%)'};
 function renderWorlds(){
- $('worlds').innerHTML=Object.entries(WORLDS).map(([k,wd])=>{const n=unlCount(k),t=inWorld(k).length;return`<button class="wcard" data-w="${k}" aria-pressed="${k===S.world}"><div class="sw" style="background:${SWATCH[k]}"></div><div><b>${wd.name}</b><span>${wd.sound==='rain'?'Тропический дождь':'Шум волн'} · жителей ${n} из ${t} · ${mins(k)} мин${k===S.world?' · ты здесь':''}</span></div></button>`}).join('');
+ $('worlds').innerHTML=Object.entries(WORLDS).map(([k,wd])=>{const n=unlCount(k),t=inWorld(k).length;return`<button class="wcard" data-w="${k}" aria-pressed="${k===S.world}"><div class="sw" style="background:${SWATCH[k]}"></div><div><b>${wd.name}</b><span>${SOUND_RU[wd.sound]} · жителей ${n} из ${t} · ${mins(k)} мин${k===S.world?' · ты здесь':''}</span></div></button>`}).join('');
 }
 $('worlds').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;S.world=b.dataset.w;save();applyWorld();closeSheets()});
 $('btnMed').addEventListener('click',()=>{renderSetup();openSheet('sSetup')});
-$('btnStart').addEventListener('click',start);
+$('btnStart').addEventListener('click',()=>start());
 $('btnPause').addEventListener('click',pause);
 $('btnStop').addEventListener('click',()=>finish(false));
 $('btnWorld').addEventListener('click',()=>{renderWorlds();openSheet('sWorld')});

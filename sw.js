@@ -1,6 +1,6 @@
 // Офлайн-режим: сохраняем файлы приложения в кэш браузера.
 // Меняй VERSION при каждом обновлении, чтобы телефоны подтянули новую версию.
-const VERSION = 'jungle-v4';
+const VERSION = 'jungle-v6';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png'];
 
 self.addEventListener('install', e => {
